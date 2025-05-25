@@ -9,7 +9,7 @@ export const lessons: Lesson[] = [
     topic: "Grammar",
     topic_arabic: "قواعد",
     level: "Beginner",
-    arabic_explanation: "Learn common prepositions of place like in, on, under. AI will generate the full lesson in Arabic.",
+    arabic_explanation: "Learn common prepositions of place like in, on, under, next to, behind, in front of, between, near, far from, above, among, around, opposite. AI will generate the full lesson in Arabic.",
     examples: [],
     interactive_exercises: [
       {
@@ -23,12 +23,24 @@ export const lessons: Lesson[] = [
         question: "The flowers are ___ the vase.",
         choices: ["on", "in", "under", "next to"],
         correct_answer: "in"
+      },
+      {
+        type: "multiple_choice",
+        question: "The cat is ___ the table.",
+        choices: ["on", "in", "under", "between"],
+        correct_answer: "under"
+      },
+      {
+        type: "multiple_choice",
+        question: "The school is ___ the park.",
+        choices: ["next to", "in", "on", "under"],
+        correct_answer: "next to"
       }
     ],
     additional_notes: "Remember 'at' for specific points, 'near' for proximity. AI will generate more in Arabic.",
     common_mistakes: "Confusing 'in', 'on', 'at'. AI will detail common mistakes in Arabic.",
     meta: {
-      englishGrammarTopic: "Prepositions of Place (e.g., in, on, under, next to, between, above, behind, in front of, among, around, opposite, far from)"
+      englishGrammarTopic: "Prepositions of Place (e.g., in, on, under, next to, between, above, behind, in front of, among, around, opposite, far from, at, near)"
     }
   },
   {
@@ -318,7 +330,7 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "there-is-there-are-beginner",
     title: "There is / There are",
-    title_arabic: "There is / There are",
+    title_arabic: "There is / There are (يوجد)",
     topic: "Grammar",
     topic_arabic: "قواعد",
     level: "Beginner",
@@ -710,7 +722,7 @@ export const lessons: Lesson[] = [
    {
     lesson_id: "quantifiers-much-many-lot-few-little-intermediate",
     title: "Quantifiers: Much, Many, A lot of, Few, Little",
-    title_arabic: "المحددات الكمية: Much, Many, A lot of, Few, Little",
+    title_arabic: "المحددات الكمية: Many, Much, A lot of, Few, Little",
     topic: "Grammar",
     topic_arabic: "قواعد",
     level: "Intermediate",
@@ -1028,6 +1040,180 @@ export const lessons: Lesson[] = [
     common_mistakes: "Using incorrect tense combinations for the desired time frame link. AI will explain in Arabic.",
     meta: {
       englishGrammarTopic: "Mixed Conditional Sentences: Combining different conditional types, typically Type 2 and Type 3, to express hypothetical links between different time frames (e.g., past condition affecting present result, or present condition affecting past result)."
+    }
+  },
+  {
+    lesson_id: "articles-a-an-basic-beginner",
+    title: "Articles: A/An (Basic)",
+    title_arabic: "أدوات التنكير: A/An (أساسي)",
+    topic: "Grammar",
+    topic_arabic: "قواعد",
+    level: "Beginner",
+    arabic_explanation: "Learn the very basics of using 'a' and 'an' with singular countable nouns. AI will generate detailed explanations and examples in Arabic.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I see ___ apple.",
+        choices: ["a", "an", "the"],
+        correct_answer: "an"
+      },
+      {
+        type: "multiple_choice",
+        question: "That is ___ big dog.",
+        choices: ["a", "an", "the"],
+        correct_answer: "a"
+      }
+    ],
+    additional_notes: "Use 'an' before words starting with a vowel sound (a, e, i, o, u sounds). Use 'a' before words starting with a consonant sound. AI will provide more details.",
+    common_mistakes: "Using 'a' before a vowel sound or 'an' before a consonant sound. Forgetting to use an article with a singular countable noun. AI will explain further.",
+    meta: {
+      englishGrammarTopic: "Basic usage of indefinite articles 'a' and 'an' with singular countable nouns, focusing on the sound of the first letter of the following word."
+    }
+  },
+  {
+    lesson_id: "plural-nouns-regular-beginner",
+    title: "Plural Nouns (Regular -s, -es)",
+    title_arabic: "أسماء الجمع (المنتظمة بإضافة -s, -es)",
+    topic: "Grammar",
+    topic_arabic: "قواعد",
+    level: "Beginner",
+    arabic_explanation: "Learn how to form regular plural nouns by adding -s or -es. AI will generate detailed explanations and examples in Arabic.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "One cat, two ___.",
+        choices: ["cat", "cats", "cates"],
+        correct_answer: "cats"
+      },
+      {
+        type: "multiple_choice",
+        question: "One box, three ___.",
+        choices: ["box", "boxs", "boxes"],
+        correct_answer: "boxes"
+      }
+    ],
+    additional_notes: "Most nouns add -s. Nouns ending in -s, -sh, -ch, -x, or -z add -es. AI will provide more rules and examples.",
+    common_mistakes: "Forgetting to add -s or -es. Adding -s when -es is needed, or vice-versa. AI will explain.",
+    meta: {
+      englishGrammarTopic: "Forming regular plural nouns in English by adding -s or -es based on the ending of the singular noun."
+    }
+  },
+  {
+    lesson_id: "present-perfect-vs-past-simple-intermediate",
+    title: "Present Perfect vs. Past Simple",
+    title_arabic: "المضارع التام مقابل الماضي البسيط",
+    topic: "Grammar",
+    topic_arabic: "قواعد",
+    level: "Intermediate",
+    arabic_explanation: "Understand the key differences between Present Perfect (for actions with present relevance or unspecified past time) and Past Simple (for completed actions at a specific past time). AI will generate detailed explanations and examples in Arabic.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I ___ (visit) Paris last year.",
+        choices: ["have visited", "visited", "visit"],
+        correct_answer: "visited"
+      },
+      {
+        type: "multiple_choice",
+        question: "She ___ (never/eat) sushi before.",
+        choices: ["has never eaten", "never ate", "didn't never eat"],
+        correct_answer: "has never eaten"
+      }
+    ],
+    additional_notes: "Past Simple is used with specific past time markers (yesterday, last week). Present Perfect often connects past actions to the present. AI will elaborate.",
+    common_mistakes: "Using Present Perfect with specific past time adverbs. Using Past Simple for experiences without a specific time. AI will explain further.",
+    meta: {
+      englishGrammarTopic: "Contrasting Present Perfect Tense (have/has + past participle) with Past Simple Tense (-ed/irregular forms) based on time reference, completion, and relevance to the present."
+    }
+  },
+  {
+    lesson_id: "gerunds-subjects-objects-intermediate",
+    title: "Gerunds as Subjects and Objects",
+    title_arabic: "المصادر كفاعل ومفعول به",
+    topic: "Grammar",
+    topic_arabic: "قواعد",
+    level: "Intermediate",
+    arabic_explanation: "Learn how gerunds (verb + -ing) can function as subjects or objects in a sentence. AI will generate detailed explanations and examples in Arabic.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "___ (Read) books is my favorite activity.",
+        choices: ["To read", "Reading", "Read"],
+        correct_answer: "Reading"
+      },
+      {
+        type: "multiple_choice",
+        question: "I enjoy ___ (listen) to music.",
+        choices: ["to listen", "listening", "listen"],
+        correct_answer: "listening"
+      }
+    ],
+    additional_notes: "Gerunds act like nouns. Many verbs are followed by gerunds as objects (e.g., enjoy, finish, avoid). AI will list more.",
+    common_mistakes: "Using an infinitive instead of a gerund after certain verbs or as a subject when the gerund form is more natural. AI will explain.",
+    meta: {
+      englishGrammarTopic: "Using gerunds (verb + -ing form) as nouns, specifically as the subject of a sentence or the object of a verb or preposition."
+    }
+  },
+  {
+    lesson_id: "relative-clauses-advanced",
+    title: "Relative Clauses (Defining and Non-defining)",
+    title_arabic: "الجمل الموصولة (المُعَرِّفة وغير المُعَرِّفة)",
+    topic: "Grammar",
+    topic_arabic: "قواعد",
+    level: "Advanced",
+    arabic_explanation: "Master defining and non-defining relative clauses using who, whom, whose, which, that. AI will generate detailed explanations and examples in Arabic.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "The man ___ lives next door is a doctor. (defining)",
+        choices: ["who", "which", "whose"],
+        correct_answer: "who"
+      },
+      {
+        type: "multiple_choice",
+        question: "My brother, ___ lives in London, is visiting me. (non-defining)",
+        choices: ["that", "who", "which (for person)"],
+        correct_answer: "who"
+      }
+    ],
+    additional_notes: "Defining clauses provide essential information. Non-defining clauses add extra, non-essential information and are set off by commas. 'That' is often used in defining clauses but not non-defining ones. AI will elaborate.",
+    common_mistakes: "Using 'that' in non-defining clauses. Omitting commas in non-defining clauses. Using the wrong relative pronoun. AI will explain further.",
+    meta: {
+      englishGrammarTopic: "Relative Clauses: Forming and using defining (restrictive) and non-defining (non-restrictive) relative clauses with relative pronouns (who, whom, whose, which, that) and relative adverbs (where, when, why)."
+    }
+  },
+  {
+    lesson_id: "subjunctive-mood-advanced",
+    title: "Subjunctive Mood",
+    title_arabic: "صيغة التمني/الشرط (Subjunctive)",
+    topic: "Grammar",
+    topic_arabic: "قواعد",
+    level: "Advanced",
+    arabic_explanation: "Understand the subjunctive mood for wishes, suggestions, demands, and hypothetical situations. AI will generate detailed explanations and examples in Arabic.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I wish I ___ (be) taller.",
+        choices: ["am", "was", "were"],
+        correct_answer: "were"
+      },
+      {
+        type: "multiple_choice",
+        question: "The manager insisted that the report ___ (finish) by Friday.",
+        choices: ["is finished", "be finished", "was finished"],
+        correct_answer: "be finished"
+      }
+    ],
+    additional_notes: "The subjunctive often uses the base form of the verb (e.g., 'I suggest he go') or 'were' instead of 'was' (e.g., 'If I were you'). AI will provide more contexts.",
+    common_mistakes: "Using indicative mood instead of subjunctive where required, especially after verbs of demand, suggestion, or in unreal conditions. AI will explain.",
+    meta: {
+      englishGrammarTopic: "The Subjunctive Mood in English: Present subjunctive (base form of verb for demands, suggestions, e.g., 'I suggest he *be* on time') and Past subjunctive (simple past form, e.g., 'If I *were* you', 'I wish I *knew*') for wishes, hypothetical situations, and formal requests."
     }
   }
 ];
