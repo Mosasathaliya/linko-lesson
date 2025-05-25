@@ -1,3 +1,4 @@
+
 import type { Lesson } from '@/types/lesson';
 
 export const lessons: Lesson[] = [
@@ -53,31 +54,97 @@ export const lessons: Lesson[] = [
         question: "The flowers are ___ the vase.",
         choices: ["on", "in", "under", "next to"],
         correct_answer: "in"
-      },
-      {
-        type: "multiple_choice",
-        question: "The car is parked ___ the tree.",
-        choices: ["in", "on", "under", "between"],
-        correct_answer: "under"
-      },
-      {
-        type: "multiple_choice",
-        question: "The sun is shining ___ the clouds.",
-        choices: ["behind", "above", "between", "in front of"],
-        correct_answer: "above"
-      },
-      {
-        type: "multiple_choice",
-        question: "The cat is hiding ___ the sofa.",
-        choices: ["on", "above", "behind", "in"],
-        correct_answer: "behind"
       }
     ],
     additional_notes: "Keep in mind that a preposition like *at* or *next to* also works for location, but is slightly more specific. 'At' often denotes a specific point (e.g., *at* the corner) or a general area/building (e.g., *at* the school, *at* the park). 'Near' implies close proximity without direct contact, while 'next to' suggests being immediately beside something. 'Above' often implies a separation, while 'on' implies contact. 'Between' is typically for two items, while 'among' is for three or more. Pay attention to context and practice with various sentences to grasp these nuances!",
     common_mistakes: "Students frequently interchange prepositions like 'in', 'on', and 'at'. Another common area of confusion is between 'under' and 'below', or 'over' and 'above'. While often similar, there can be subtle differences in usage. Also, be careful with 'between' (for two items) versus 'among' (for a group). Check pronunciation carefully in spoken English to spot these differences, as subtle sound changes can alter meaning."
   },
   {
-    lesson_id: "arabic-alphabet-beginner",
+    lesson_id: "present-simple-tense-beginner",
+    title: "Present Simple Tense",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Learn the basics of the Present Simple tense in English, used for habits, facts, and regular occurrences. AI will generate a detailed Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "Which sentence is in Present Simple?",
+        choices: ["She is reading.", "She reads every day.", "She read yesterday."],
+        correct_answer: "She reads every day."
+      },
+      {
+        type: "multiple_choice",
+        question: "I ___ (to like) coffee.",
+        choices: ["like", "likes", "am liking"],
+        correct_answer: "like"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Present Simple Tense (affirmative, negative, and interrogative forms for I, you, we, they, he, she, it)"
+    },
+    additional_notes: "Remember the 's' for he/she/it in affirmative sentences!",
+    common_mistakes: "Forgetting the 's' for third person singular. Using 'am/is/are' with the base verb (e.g., 'I am go')."
+  },
+  {
+    lesson_id: "articles-a-an-the-intermediate",
+    title: "Articles: A/An/The",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Understand when to use indefinite (a/an) and definite (the) articles in English. AI will provide a comprehensive Arabic explanation and illustrative examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I saw ___ beautiful bird in the park. ___ bird was singing.",
+        choices: ["a / The", "the / A", "an / The", "a / A"],
+        correct_answer: "a / The"
+      },
+      {
+        type: "multiple_choice",
+        question: "She is ___ honest person.",
+        choices: ["a", "an", "the", "no article"],
+        correct_answer: "an"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "English Articles (a, an, the): Usage for specific and non-specific nouns, first and subsequent mentions, unique items, and general concepts."
+    },
+    additional_notes: "Pay attention to vowel sounds for 'a' vs 'an', not just the letter. 'The' is used for specific items known to both speaker and listener.",
+    common_mistakes: "Using 'a/an' with plural or uncountable nouns. Omitting 'the' when it's required for specific nouns already mentioned or unique items."
+  },
+  {
+    lesson_id: "modal-verbs-advanced",
+    title: "Modal Verbs (Can, Could, May, Might, Must, Should)",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Explore the nuances of modal verbs in English to express ability, permission, possibility, obligation, and advice. AI will generate an in-depth Arabic explanation and varied examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "You ___ study harder if you want to pass the exam.",
+        choices: ["can", "must", "should", "may"],
+        correct_answer: "should"
+      },
+      {
+        type: "multiple_choice",
+        question: "___ I borrow your pen, please?",
+        choices: ["Must", "Should", "May", "Might"],
+        correct_answer: "May"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Modal Verbs in English (can, could, may, might, must, should, will, would): Explaining their functions for ability, permission, possibility, speculation, obligation, advice, and future/conditional contexts."
+    },
+    additional_notes: "Modal verbs are followed by the base form of the main verb (e.g., 'can go', not 'can goes' or 'can to go'). 'Could' and 'might' often express more politeness or less certainty than 'can' and 'may'.",
+    common_mistakes: "Using 'to' after a modal verb (e.g., 'must to study'). Using past tense forms of main verbs after modals (e.g., 'should went'). Confusing 'must' (strong obligation) with 'should' (advice)."
+  },
+  {
+    lesson_id: "arabic-alphabet-beginner", // Keeping this one as is, maybe user wants to fill it manually
     title: "Introduction to the Arabic Alphabet",
     topic: "Alphabet",
     level: "Beginner",
@@ -100,68 +167,9 @@ export const lessons: Lesson[] = [
         question: "Which direction is Arabic written in?",
         choices: ["Left to Right", "Right to Left", "Top to Bottom", "Bottom to Top"],
         correct_answer: "Right to Left"
-      },
-      {
-        type: "multiple_choice",
-        question: "How many primary letters are in the Arabic alphabet?",
-        choices: ["26", "28", "30", "24"],
-        correct_answer: "28"
       }
     ],
-    additional_notes: "Learning the alphabet is the first crucial step. Practice writing each letter and associating it with its sound. Many resources online can help with pronunciation.",
-    common_mistakes: "Confusing similar-looking letters (e.g., ب, ت, ث or ج, ح, خ). Not paying attention to the dots which differentiate letters. Forgetting that Arabic is written from right to left."
-  },
-  {
-    lesson_id: "simple-sentences-intermediate",
-    title: "Forming Simple Sentences",
-    topic: "Grammar",
-    level: "Intermediate",
-    arabic_explanation: `تكوين الجمل البسيطة في العربية يعتمد على فهم نوعي الجملة: الاسمية والفعلية.
-الجملة الاسمية: تبدأ باسم (المبتدأ) ويأتي بعده خبر يصفه. مثال: *الكتابُ مفيدٌ* (The book is useful).
-الجملة الفعلية: تبدأ بفعل، ثم فاعل، ثم مفعول به (إن وجد). مثال: *قرأَ الطالبُ الكتابَ* (The student read the book).
-
-سنتعمق في بنية كل نوع وتطبيقاته.`,
-    examples: [
-      { english: "The boy is tall.", arabic: "الولدُ طويلٌ." },
-      { english: "The girl wrote a letter.", arabic: "كتبتِ البنتُ رسالةً." },
-      { english: "The teacher is in the classroom.", arabic: "المعلمُ في الفصلِ." }
-    ],
-    interactive_exercises: [
-      {
-        type: "multiple_choice",
-        question: "Which type of sentence typically starts with a noun in Arabic?",
-        choices: ["Verbal Sentence (جملة فعلية)", "Nominal Sentence (جملة اسمية)", "Interrogative Sentence (جملة استفهامية)"],
-        correct_answer: "Nominal Sentence (جملة اسمية)"
-      }
-    ],
-    additional_notes: "Pay close attention to agreement in gender and number between subject and predicate in nominal sentences, and between verb and subject in verbal sentences.",
-    common_mistakes: "Incorrect word order. Errors in subject-verb agreement. Confusing nominal and verbal sentence structures."
-  },
-  {
-    lesson_id: "idaafa-construction-advanced",
-    title: "Understanding Idaafa (Genitive Construction)",
-    topic: "Grammar",
-    level: "Advanced",
-    arabic_explanation: `الإضافة (Idaafa) هي بناء نحوي أساسي في العربية يُستخدم للتعبير عن الملكية أو التخصيص، مشابه للمضاف إليه في الإنجليزية (e.g., 'the student's book' or 'the door of the house').
-تتكون الإضافة من جزأين على الأقل: المضاف (الشيء المملوك أو الموصوف) والمضاف إليه (المالك أو المخصص).
-المضاف: لا يأخذ أبدًا أداة التعريف (ال) ولا تنوين.
-المضاف إليه: يكون دائمًا مجرورًا (genitive case). إذا كان المضاف إليه معرفة، غالبًا ما يسبق بـ (ال).
-
-مثال: *كتابُ الطالبِ* (The student's book). هنا *كتابُ* هو المضاف، و*الطالبِ* هو المضاف إليه.`,
-    examples: [
-      { english: "The door of the house", arabic: "بابُ البيتِ" },
-      { english: "The teacher's car", arabic: "سيارةُ المعلمِ" },
-      { english: "The university's library", arabic: "مكتبةُ الجامعةِ" }
-    ],
-    interactive_exercises: [
-      {
-        type: "multiple_choice",
-        question: "In the phrase 'قلمُ الولدِ' (The boy's pen), which word is the 'مضاف' (possessed)?",
-        choices: ["قلمُ", "الولدِ", "Both"],
-        correct_answer: "قلمُ"
-      }
-    ],
-    additional_notes: "Idaafa constructions can be chained (e.g., 'the key to the door of the house'). The first term (مضاف) is never definite with 'ال' and never has tanween. The last term (مضاف إليه) takes the genitive case ending. Intermediate terms are مضاف to the next and مضاف إليه to the previous.",
-    common_mistakes: "Incorrectly adding 'ال' to the مضاف. Forgetting the genitive case for the مضاف إليه. Errors in chained Idaafa structures."
+    additional_notes: "Learning the alphabet is the first crucial step. Practice writing each letter and associating it with its sound.",
+    common_mistakes: "Confusing similar-looking letters. Forgetting that Arabic is written from right to left."
   }
 ];

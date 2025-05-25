@@ -1,3 +1,4 @@
+
 export interface LessonExample {
   english: string;
   arabic: string;
@@ -11,14 +12,20 @@ export interface InteractiveExercise {
   user_answer?: string; // Will be populated by user interaction
 }
 
+export interface LessonMeta {
+  aiGeneratedContentRequired?: boolean;
+  englishGrammarTopic?: string; // Specific topic for AI, e.g., "Present Simple Tense"
+}
+
 export interface Lesson {
   lesson_id: string;
   title: string;
   topic: string;
   level: "Beginner" | "Intermediate" | "Advanced";
-  arabic_explanation: string;
-  examples: LessonExample[];
+  arabic_explanation: string; // Can be a placeholder if AI-generated
+  examples: LessonExample[]; // Can be empty if AI-generated
   interactive_exercises: InteractiveExercise[];
   additional_notes?: string;
   common_mistakes?: string;
+  meta?: LessonMeta;
 }
