@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { FC } from 'react';
@@ -12,10 +13,11 @@ import {
 
 interface CommonMistakesProps {
   mistakes?: string;
+  mistakesArabic?: string;
 }
 
-const CommonMistakes: FC<CommonMistakesProps> = ({ mistakes }) => {
-  if (!mistakes) {
+const CommonMistakes: FC<CommonMistakesProps> = ({ mistakes, mistakesArabic }) => {
+  if (!mistakes && !mistakesArabic) {
     return null;
   }
 
@@ -28,11 +30,23 @@ const CommonMistakes: FC<CommonMistakesProps> = ({ mistakes }) => {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Accordion type="single" collapsible defaultValue="item-1">
+        <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
           <AccordionItem value="item-1">
              <AccordionTrigger className="text-lg hover:no-underline sr-only">Toggle Mistakes</AccordionTrigger>
             <AccordionContent>
-              <p className="text-md leading-relaxed whitespace-pre-line">{mistakes}</p>
+              {mistakes && (
+                <div className="mb-4">
+                  <p className="text-md leading-relaxed whitespace-pre-line">{mistakes}</p>
+                </div>
+              )}
+              {mistakesArabic && (
+                <div>
+                  <p className="text-md font-semibold text-destructive/90 mb-1">(بالعربية)</p>
+                  <p className="text-md leading-relaxed whitespace-pre-line text-right" dir="rtl">
+                    {mistakesArabic}
+                  </p>
+                </div>
+              )}
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -42,3 +56,4 @@ const CommonMistakes: FC<CommonMistakesProps> = ({ mistakes }) => {
 };
 
 export default CommonMistakes;
+

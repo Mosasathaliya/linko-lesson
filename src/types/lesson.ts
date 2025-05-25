@@ -27,5 +27,8 @@ export interface Lesson {
   interactive_exercises: InteractiveExercise[];
   additional_notes?: string;
   common_mistakes?: string;
+  additional_notes_arabic?: string; // AI-generated Arabic notes
+  common_mistakes_arabic?: string; // AI-generated Arabic common mistakes
   meta?: LessonMeta;
 }
+

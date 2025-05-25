@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { FC } from 'react';
@@ -13,10 +14,11 @@ import {
 
 interface AdditionalNotesProps {
   notes?: string;
+  notesArabic?: string;
 }
 
-const AdditionalNotes: FC<AdditionalNotesProps> = ({ notes }) => {
-  if (!notes) {
+const AdditionalNotes: FC<AdditionalNotesProps> = ({ notes, notesArabic }) => {
+  if (!notes && !notesArabic) {
     return null;
   }
 
@@ -29,11 +31,23 @@ const AdditionalNotes: FC<AdditionalNotesProps> = ({ notes }) => {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <Accordion type="single" collapsible defaultValue="item-1">
+        <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
           <AccordionItem value="item-1">
             <AccordionTrigger className="text-lg hover:no-underline sr-only">Toggle Notes</AccordionTrigger>
             <AccordionContent>
-              <p className="text-md leading-relaxed whitespace-pre-line">{notes}</p>
+              {notes && (
+                <div className="mb-4">
+                  <p className="text-md leading-relaxed whitespace-pre-line">{notes}</p>
+                </div>
+              )}
+              {notesArabic && (
+                <div>
+                  <p className="text-md font-semibold text-primary/90 mb-1">(بالعربية)</p>
+                  <p className="text-md leading-relaxed whitespace-pre-line text-right" dir="rtl">
+                    {notesArabic}
+                  </p>
+                </div>
+              )}
             </AccordionContent>
           </AccordionItem>
         </Accordion>
@@ -43,3 +57,4 @@ const AdditionalNotes: FC<AdditionalNotesProps> = ({ notes }) => {
 };
 
 export default AdditionalNotes;
+

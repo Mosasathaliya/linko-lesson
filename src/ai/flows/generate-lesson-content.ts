@@ -1,8 +1,8 @@
 
 'use server';
 /**
- * @fileOverview Generates lesson content (Arabic explanation and English examples) for English grammar topics
- * targeted at Arabic-speaking students.
+ * @fileOverview Generates lesson content (Arabic explanation, English examples, Arabic additional notes, and Arabic common mistakes)
+ * for English grammar topics targeted at Arabic-speaking students.
  *
  * - generateLessonContent - A function that generates the lesson content.
  * - GenerateLessonContentInput - The input type for the generateLessonContent function.
@@ -26,6 +26,8 @@ const GenerateLessonContentOutputSchema = z.object({
     english: z.string().describe('An English example sentence demonstrating the grammar topic.'),
     arabic: z.string().describe('The Arabic translation of the English example sentence.'),
   })).describe('3-5 clear English example sentences illustrating the grammar topic, each with its Arabic translation.'),
+  additionalNotesInArabic: z.string().optional().describe('Helpful additional notes related to the grammar topic, written entirely in Arabic, suitable for the student level. This should be a paragraph or two.'),
+  commonMistakesInArabic: z.string().optional().describe('Common mistakes Arabic-speaking students make related to this grammar topic, explained entirely in Arabic with examples if appropriate. This should be a paragraph or two.'),
 });
 export type GenerateLessonContentOutput = z.infer<typeof GenerateLessonContentOutputSchema>;
 
@@ -40,13 +42,14 @@ The target students are at the "{{lessonLevel}}" proficiency level.
 
 Please provide the following:
 1.  **Arabic Explanation (arabicExplanation)**: A clear, detailed, and comprehensive explanation of "{{englishGrammarTopic}}". This explanation MUST be entirely in Arabic. It should be easy for a {{lessonLevel}} Arabic-speaking student to understand. Cover the main rules, usage contexts, and any important nuances.
-2.  **Examples (examples)**: Provide 3 to 5 distinct English example sentences that clearly illustrate the "{{englishGrammarTopic}}". For each English example, also provide its accurate Arabic translation.
+2.  **Examples (examples)**: Provide 3 to 5 distinct English example sentences that clearly illustrate the "{{englishGrammarTopic}}". For each English example, also provide its accurate Arabic translation. Ensure each object in the array has an 'english' field and an 'arabic' field.
+3.  **Additional Notes in Arabic (additionalNotesInArabic)**: Provide helpful additional notes or tips related to the "{{englishGrammarTopic}}". These notes MUST be entirely in Arabic and should be concise and easy for a {{lessonLevel}} student to understand.
+4.  **Common Mistakes in Arabic (commonMistakesInArabic)**: Describe common mistakes that Arabic-speaking students often make when learning or using "{{englishGrammarTopic}}". This explanation MUST be entirely in Arabic. Include examples of mistakes and their corrections if possible.
 
-Structure your entire response according to the output schema. Ensure the Arabic explanation is thorough and the examples are highly relevant and clear.
+Structure your entire response according to the output schema.
 Focus on accuracy and pedagogical effectiveness for an Arabic-speaking audience learning English.
 Do not include any conversational text, introductions or conclusions outside of the requested schema fields.
-For the examples, ensure each object in the array has an 'english' field and an 'arabic' field.
-The Arabic explanation should be suitable for direct inclusion in a lesson.
+The Arabic explanation, additional notes, and common mistakes should be suitable for direct inclusion in a lesson.
 `,
 });
 

@@ -6,7 +6,7 @@ import type { Lesson } from '@/types/lesson';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
-import { generateLessonContent } from '@/ai/flows/generate-lesson-content'; // Import the new flow
+import { generateLessonContent } from '@/ai/flows/generate-lesson-content'; 
 
 interface LessonPageProps {
   params: {
@@ -15,8 +15,6 @@ interface LessonPageProps {
 }
 
 export async function generateStaticParams() {
-  // Only pre-render lessons that do not require AI generation for their main content
-  // AI-generated lessons will be rendered dynamically on request
   return lessons
     .filter(lesson => !lesson.meta?.aiGeneratedContentRequired)
     .map((lesson) => ({
@@ -38,9 +36,9 @@ export async function generateMetadata({ params }: LessonPageProps): Promise<Met
 }
 
 export default async function LessonPage({ params }: LessonPageProps) {
-  let lesson = lessons.find((l) => l.lesson_id === params.lesson_id);
+  let lessonData = lessons.find((l) => l.lesson_id === params.lesson_id);
 
-  if (!lesson) {
+  if (!lessonData) {
     return (
       <div className="container mx-auto max-w-3xl py-8 px-4 text-center">
         <h1 className="text-3xl font-bold mb-4">Lesson Not Found</h1>
@@ -55,6 +53,10 @@ export default async function LessonPage({ params }: LessonPageProps) {
     );
   }
 
+  // Create a mutable copy of the lesson data
+  let lesson: Lesson = { ...lessonData };
+
+
   if (lesson.meta?.aiGeneratedContentRequired && lesson.meta.englishGrammarTopic) {
     try {
       const aiContent = await generateLessonContent({
@@ -62,22 +64,18 @@ export default async function LessonPage({ params }: LessonPageProps) {
         englishGrammarTopic: lesson.meta.englishGrammarTopic,
         lessonLevel: lesson.level,
       });
-      // Create a new lesson object to avoid mutating the original lessons array from cache
-      lesson = {
-        ...lesson,
-        arabic_explanation: aiContent.arabicExplanation,
-        examples: aiContent.examples,
-      };
+      
+      lesson.arabic_explanation = aiContent.arabicExplanation;
+      lesson.examples = aiContent.examples;
+      lesson.additional_notes_arabic = aiContent.additionalNotesInArabic;
+      lesson.common_mistakes_arabic = aiContent.commonMistakesInArabic;
+
     } catch (error) {
       console.error("Failed to generate AI content for lesson:", lesson.lesson_id, error);
-      // Fallback or error display strategy:
-      // For now, we'll show the placeholder text if AI fails.
-      // A more robust app might show an error message to the user.
-      lesson = {
-        ...lesson,
-        arabic_explanation: `Sorry, we couldn't load the detailed explanation for this lesson at the moment. The topic is: ${lesson.meta.englishGrammarTopic}. Please try again later. (عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس في الوقت الحالي. الموضوع هو: ${lesson.meta.englishGrammarTopic}. يرجى المحاولة مرة أخرى لاحقًا.)`,
-        examples: [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة." }],
-      };
+      lesson.arabic_explanation = `Sorry, we couldn't load the detailed explanation for this lesson at the moment. The topic is: ${lesson.meta.englishGrammarTopic}. Please try again later. (عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس في الوقت الحالي. الموضوع هو: ${lesson.meta.englishGrammarTopic}. يرجى المحاولة مرة أخرى لاحقًا.)`;
+      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة." }];
+      lesson.additional_notes_arabic = "عذرا، لم نتمكن من تحميل الملاحظات الإضافية باللغة العربية حاليا.";
+      lesson.common_mistakes_arabic = "عذرا، لم نتمكن من تحميل الأخطاء الشائعة باللغة العربية حاليا.";
     }
   }
 
@@ -91,7 +89,8 @@ export default async function LessonPage({ params }: LessonPageProps) {
           </Link>
         </Button>
       </div>
-      <LessonDisplay lesson={lesson as Lesson} />
+      <LessonDisplay lesson={lesson} />
     </div>
   );
 }
+

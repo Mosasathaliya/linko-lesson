@@ -1,3 +1,4 @@
+
 import type { FC } from 'react';
 import type { Lesson } from '@/types/lesson';
 import LessonHeader from './LessonHeader';
@@ -18,10 +19,11 @@ const LessonDisplay: FC<LessonDisplayProps> = ({ lesson }) => {
       <ArabicExplanation explanation={lesson.arabic_explanation} />
       <LessonExamples examples={lesson.examples} />
       <InteractiveExercisesSection exercises={lesson.interactive_exercises} lesson={lesson} />
-      <AdditionalNotes notes={lesson.additional_notes} />
-      <CommonMistakes mistakes={lesson.common_mistakes} />
+      <AdditionalNotes notes={lesson.additional_notes} notesArabic={lesson.additional_notes_arabic} />
+      <CommonMistakes mistakes={lesson.common_mistakes} mistakesArabic={lesson.common_mistakes_arabic} />
     </div>
   );
 };
 
 export default LessonDisplay;
+
