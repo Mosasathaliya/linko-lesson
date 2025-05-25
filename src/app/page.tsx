@@ -18,13 +18,12 @@ export default function LessonsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {lessons.map((lesson) => {
           let displayExplanation = "Tap to learn more about this topic.";
+          // Safely access arabic_explanation
           if (typeof lesson.arabic_explanation === 'string' && lesson.arabic_explanation.length > 0 && !lesson.meta?.aiGeneratedContentRequired) {
-             // Only use direct arabic_explanation if it's not meant for AI generation and not empty
-            displayExplanation = lesson.arabic_explanation.substring(0, 150) + (lesson.arabic_explanation.length > 150 ? "..." : "");
+             displayExplanation = lesson.arabic_explanation.substring(0, 150) + (lesson.arabic_explanation.length > 150 ? "..." : "");
           } else if (typeof lesson.topic === 'string') {
-            // Fallback for AI-generated or empty descriptions
-            displayExplanation = `An AI-powered lesson on ${lesson.topic}. ${lesson.meta?.englishGrammarTopic || ''}`;
-            displayExplanation = displayExplanation.substring(0, 150) + (displayExplanation.length > 150 ? "..." : "");
+             displayExplanation = `An AI-powered lesson on ${lesson.topic}. ${lesson.meta?.englishGrammarTopic || ''}`;
+             displayExplanation = displayExplanation.substring(0, 150) + (displayExplanation.length > 150 ? "..." : "");
           }
 
 
@@ -34,7 +33,19 @@ export default function LessonsPage() {
                 <Card className="h-full flex flex-col hover:shadow-xl transition-shadow duration-300 ease-in-out cursor-pointer group">
                   <CardHeader>
                     <div className="flex justify-between items-start mb-2">
-                      <CardTitle className="text-2xl group-hover:text-primary transition-colors">{lesson.title}</CardTitle>
+                      <div>
+                        <CardTitle className="text-2xl group-hover:text-primary transition-colors">
+                          {lesson.title}
+                        </CardTitle>
+                        {lesson.title_arabic && (
+                          <CardTitle 
+                            className="text-lg text-muted-foreground mt-1 group-hover:text-primary/80 transition-colors" 
+                            dir="rtl"
+                          >
+                            {lesson.title_arabic}
+                          </CardTitle>
+                        )}
+                      </div>
                       <Badge
                         variant={lesson.level === 'Beginner' ? 'default' : lesson.level === 'Intermediate' ? 'outline' : 'destructive'}
                         className={`
@@ -47,7 +58,12 @@ export default function LessonsPage() {
                         {lesson.level}
                       </Badge>
                     </div>
-                    <CardDescription className="text-sm text-muted-foreground">{lesson.topic}</CardDescription>
+                    <CardDescription className="text-sm text-muted-foreground">
+                      {lesson.topic}
+                      {lesson.topic_arabic && (
+                        <span className="block mt-0.5" dir="rtl">{lesson.topic_arabic}</span>
+                      )}
+                    </CardDescription>
                   </CardHeader>
                   <CardContent className="flex-grow">
                     <p className="text-sm text-foreground/80 line-clamp-3">

@@ -5,7 +5,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "prepositions-of-place-beginner",
     title: "Prepositions of Place",
+    title_arabic: "حروف الجر المكانية",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: `حروف الجر المكانية (Prepositions of Place) هي كلمات أساسية لوصف المواقع والعلاقات المكانية بين الأشياء والأشخاص. تُستخدم لتحديد أين يوجد شيء ما أو شخص ما. من المهم فهم الفروق الدقيقة بينها.
 
@@ -57,12 +59,16 @@ export const lessons: Lesson[] = [
       }
     ],
     additional_notes: "Keep in mind that a preposition like *at* or *next to* also works for location, but is slightly more specific. 'At' often denotes a specific point (e.g., *at* the corner) or a general area/building (e.g., *at* the school, *at* the park). 'Near' implies close proximity without direct contact, while 'next to' suggests being immediately beside something. 'Above' often implies a separation, while 'on' implies contact. 'Between' is typically for two items, while 'among' is for three or more. Pay attention to context and practice with various sentences to grasp these nuances!",
-    common_mistakes: "Students frequently interchange prepositions like 'in', 'on', and 'at'. Another common area of confusion is between 'under' and 'below', or 'over' and 'above'. While often similar, there can be subtle differences in usage. Also, be careful with 'between' (for two items) versus 'among' (for a group). Check pronunciation carefully in spoken English to spot these differences, as subtle sound changes can alter meaning."
+    additional_notes_arabic: "تذكر أن حرف جر مثل 'at' أو 'next to' يعمل أيضًا للموقع، ولكنه أكثر تحديدًا قليلاً. غالبًا ما تشير 'At' إلى نقطة معينة (على سبيل المثال، 'at' الزاوية) أو منطقة عامة / مبنى (على سبيل المثال، 'at' المدرسة، 'at' الحديقة). تعني 'Near' القرب الشديد دون تلامس مباشر، بينما تشير 'next to' إلى كون الشيء بجوار شيء آخر مباشرة. غالبًا ما تعني 'Above' انفصالًا، بينما تعني 'on' التلامس. عادةً ما تكون 'Between' لعنصرين، بينما تكون 'among' لثلاثة عناصر أو أكثر. انتبه إلى السياق وتدرب على جمل متنوعة لفهم هذه الفروق الدقيقة!",
+    common_mistakes: "Students frequently interchange prepositions like 'in', 'on', and 'at'. Another common area of confusion is between 'under' and 'below', or 'over' and 'above'. While often similar, there can be subtle differences in usage. Also, be careful with 'between' (for two items) versus 'among' (for a group). Check pronunciation carefully in spoken English to spot these differences, as subtle sound changes can alter meaning.",
+    common_mistakes_arabic: "كثيراً ما يخلط الطلاب بين حروف الجر مثل 'in' و 'on' و 'at'. وهناك مجال آخر شائع للالتباس وهو بين 'under' و 'below'، أو 'over' و 'above'. في حين أنها غالبًا ما تكون متشابهة، يمكن أن تكون هناك اختلافات دقيقة في الاستخدام. أيضًا، كن حذرًا مع 'between' (لعنصرين) مقابل 'among' (لمجموعة). تحقق من النطق بعناية في اللغة الإنجليزية المنطوقة لاكتشاف هذه الاختلافات، حيث يمكن أن تغير التغييرات الطفيفة في الصوت المعنى."
   },
   {
     lesson_id: "present-simple-tense-beginner",
     title: "Present Simple Tense",
+    title_arabic: "زمن المضارع البسيط",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn the basics of the Present Simple tense in English, used for habits, facts, and regular occurrences. AI will generate a detailed Arabic explanation and examples.",
     examples: [],
@@ -90,7 +96,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "nouns-types-forms-beginner",
     title: "Nouns: Types and Forms",
+    title_arabic: "الأسماء: أنواعها وأشكالها",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Discover different types of nouns in English and how they change form. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -118,7 +126,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "subject-object-pronouns-beginner",
     title: "Subject & Object Pronouns",
+    title_arabic: "ضمائر الفاعل والمفعول به",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn how to use subject and object pronouns correctly in English sentences. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -146,7 +156,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "verbs-to-be-action-beginner",
     title: "Verbs: 'To Be' & Action Verbs",
+    title_arabic: "الأفعال: فعل 'To Be' وأفعال الحركة",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Understand the verb 'to be' and common action verbs in English. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -174,7 +186,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "descriptive-adjectives-beginner",
     title: "Descriptive Adjectives",
+    title_arabic: "الصفات الوصفية",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn how adjectives describe nouns in English. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -202,7 +216,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "possessive-adjectives-beginner",
     title: "Possessive Adjectives",
+    title_arabic: "صفات الملكية",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn about possessive adjectives (my, your, his, her, its, our, their). AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -230,7 +246,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "demonstratives-beginner",
     title: "Demonstratives (This, That, These, Those)",
+    title_arabic: "أسماء الإشارة (This, That, These, Those)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Understand how to use this, that, these, and those. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -258,7 +276,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "questions-to-be-beginner",
     title: "Questions with 'To Be'",
+    title_arabic: "الأسئلة باستخدام فعل 'To Be'",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn to ask questions using 'am, is, are'. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -286,7 +306,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "questions-do-does-beginner",
     title: "Questions with 'Do/Does'",
+    title_arabic: "الأسئلة باستخدام 'Do/Does'",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn to ask questions using 'do' and 'does' with action verbs. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -314,7 +336,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "adverbs-frequency-beginner",
     title: "Adverbs of Frequency",
+    title_arabic: "ظروف التكرار",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Explore adverbs like always, sometimes, never. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -336,7 +360,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "there-is-there-are-beginner",
     title: "There is / There are",
+    title_arabic: "There is / There are",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn to use 'there is' and 'there are' correctly to talk about existence. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -364,7 +390,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "countable-uncountable-nouns-beginner",
     title: "Countable & Uncountable Nouns (Basic)",
+    title_arabic: "الأسماء المعدودة وغير المعدودة (أساسي)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Understand the basics of countable (e.g., apple, book) and uncountable nouns (e.g., water, rice). AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -386,7 +414,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "imperatives-beginner",
     title: "Imperatives",
+    title_arabic: "صيغة الأمر",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Beginner",
     arabic_explanation: "Learn how to give commands, make requests, and provide instructions using imperatives. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -408,7 +438,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "articles-a-an-the-intermediate",
     title: "Articles: A/An/The",
+    title_arabic: "أدوات التعريف والتنكير: A/An/The",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Understand when to use indefinite (a/an) and definite (the) articles in English. AI will provide a comprehensive Arabic explanation and illustrative examples.",
     examples: [],
@@ -436,7 +468,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "past-simple-tense-intermediate",
     title: "Past Simple Tense",
+    title_arabic: "زمن الماضي البسيط",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Learn to talk about completed actions in the past using the Past Simple tense. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -464,7 +498,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "comparative-superlative-adjectives-intermediate",
     title: "Comparative & Superlative Adjectives",
+    title_arabic: "صفات المقارنة والتفضيل",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Learn how to compare things using comparative and superlative adjectives. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -492,7 +528,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "present-continuous-intermediate",
     title: "Present Continuous Tense",
+    title_arabic: "زمن المضارع المستمر",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Master the Present Continuous tense for ongoing actions, temporary situations, and future plans. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -514,7 +552,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "past-continuous-intermediate",
     title: "Past Continuous Tense",
+    title_arabic: "زمن الماضي المستمر",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Learn the Past Continuous tense for actions in progress in the past, often used with Past Simple. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -536,7 +576,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "future-simple-will-going-to-intermediate",
     title: "Future Simple: Will vs. Going to",
+    title_arabic: "زمن المستقبل البسيط: Will مقابل Going to",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Understand the difference between 'will' and 'be going to' for future actions, predictions, and plans. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -558,7 +600,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "possessive-pronouns-intermediate",
     title: "Possessive Pronouns",
+    title_arabic: "ضمائر الملكية",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Learn about possessive pronouns like mine, yours, his, hers, its, ours, theirs. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -580,7 +624,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "reflexive-pronouns-intermediate",
     title: "Reflexive Pronouns",
+    title_arabic: "الضمائر الانعكاسية",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Understand reflexive pronouns (myself, yourself, etc.) when the subject and object are the same. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -602,7 +648,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "adverbs-manner-intermediate",
     title: "Adverbs of Manner",
+    title_arabic: "ظروف الكيفية",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Learn how adverbs describe actions (e.g., slowly, happily) and their formation. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -624,7 +672,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "zero-conditional-intermediate",
     title: "Zero Conditional",
+    title_arabic: "الجمل الشرطية (النوع صفر)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Understand Zero Conditional sentences for facts, general truths, and scientific laws. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -646,7 +696,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "quantifiers-some-any-no-intermediate",
     title: "Quantifiers: Some, Any, No",
+    title_arabic: "المحددات الكمية: Some, Any, No",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Learn to use 'some' (affirmative), 'any' (negative/questions), and 'no' (affirmative with negative meaning). AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -668,7 +720,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "prepositions-time-intermediate",
     title: "Prepositions of Time (In, On, At - Expanded)",
+    title_arabic: "حروف الجر الزمنية (In, On, At - موسع)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Intermediate",
     arabic_explanation: "Deepen your understanding of prepositions of time (in, on, at) for months, years, days, dates, specific times. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -690,7 +744,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "modal-verbs-advanced",
     title: "Modal Verbs (Can, Could, May, Might, Must, Should)",
+    title_arabic: "الأفعال المساعدة الشرطية (Modal Verbs)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Explore the nuances of modal verbs in English to express ability, permission, possibility, obligation, and advice. AI will generate an in-depth Arabic explanation and varied examples.",
     examples: [],
@@ -718,7 +774,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "present-perfect-tense-advanced",
     title: "Present Perfect Tense",
+    title_arabic: "زمن المضارع التام",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Master the Present Perfect tense to talk about past actions connected to the present. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -746,7 +804,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "conditional-sentences-type-1-advanced",
     title: "Conditional Sentences - Type 1",
+    title_arabic: "الجمل الشرطية - النوع الأول",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Learn to form and use Type 1 conditional sentences for real future possibilities. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -774,7 +834,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "past-perfect-tense-advanced",
     title: "Past Perfect Tense",
+    title_arabic: "زمن الماضي التام",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Master the Past Perfect tense (had + past participle) for actions completed before another past action. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -796,7 +858,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "future-continuous-tense-advanced",
     title: "Future Continuous Tense",
+    title_arabic: "زمن المستقبل المستمر",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Learn the Future Continuous tense (will be + -ing) for ongoing actions in the future. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -818,7 +882,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "future-perfect-tense-advanced",
     title: "Future Perfect Tense",
+    title_arabic: "زمن المستقبل التام",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Explore the Future Perfect tense (will have + past participle) for actions completed by a future time. AI will provide an Arabic explanation and examples.",
     examples: [],
@@ -840,7 +906,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "conditional-sentences-type-2-advanced",
     title: "Conditional Sentences - Type 2",
+    title_arabic: "الجمل الشرطية - النوع الثاني",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Understand Type 2 conditional sentences (If + past simple, ...would + base verb) for hypothetical situations. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -862,7 +930,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "conditional-sentences-type-3-advanced",
     title: "Conditional Sentences - Type 3",
+    title_arabic: "الجمل الشرطية - النوع الثالث",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Learn Type 3 conditional sentences (If + past perfect, ...would have + past participle) for past unreal situations. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -884,7 +954,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "reported-speech-advanced",
     title: "Reported Speech (Statements)",
+    title_arabic: "الكلام المنقول (الجمل الخبرية)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Master reported speech (indirect speech) for statements, including tense backshift and changes in pronouns/time. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -906,7 +978,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "passive-voice-present-past-simple-advanced",
     title: "Passive Voice (Present & Past Simple)",
+    title_arabic: "المبني للمجهول (المضارع البسيط والماضي البسيط)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Understand and use the Passive Voice in Present Simple and Past Simple. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -928,7 +1002,9 @@ export const lessons: Lesson[] = [
   {
     lesson_id: "gerunds-infinitives-intro-advanced",
     title: "Gerunds and Infinitives (Introduction)",
+    title_arabic: "المصادر وأفعال المصدر (مقدمة)",
     topic: "Grammar",
+    topic_arabic: "قواعد",
     level: "Advanced",
     arabic_explanation: "Learn the basics of Gerunds (verb-ing as noun) and Infinitives (to + verb) and their common uses. AI will generate an Arabic explanation and examples.",
     examples: [],
@@ -948,5 +1024,3 @@ export const lessons: Lesson[] = [
     common_mistakes: "Using an infinitive where a gerund is required (e.g., after prepositions) and vice-versa."
   }
 ];
-
-    
