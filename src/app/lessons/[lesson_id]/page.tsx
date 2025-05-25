@@ -42,7 +42,7 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
   const baseLessonData = lessons.find((l) => l.lesson_id === lessonId);
   if (!baseLessonData) return null;
 
-  let lesson: Lesson = JSON.parse(JSON.stringify(baseLessonData));
+  let lesson: Lesson = JSON.parse(JSON.stringify(baseLessonData)); // Deep copy
 
   if (lesson.meta?.aiGeneratedContentRequired && lesson.meta.englishGrammarTopic) {
     try {
@@ -63,14 +63,13 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
       lesson.common_mistakes_arabic = aiContent.commonMistakesInArabic;
       lesson.main_image_prompt_for_ai = aiContent.mainImagePrompt;
 
-      // Generate the main lesson image if a prompt is available
       if (lesson.main_image_prompt_for_ai) {
         try {
           const imageOutput = await generateExampleImage({ imagePrompt: lesson.main_image_prompt_for_ai });
           lesson.main_image_url = imageOutput.imageDataUri;
         } catch (imgError) {
           console.error(`Failed to generate main image for lesson "${lesson.title}" (prompt: "${lesson.main_image_prompt_for_ai}"):`, imgError);
-          lesson.main_image_url = undefined; // Ensure it's undefined on error
+          lesson.main_image_url = undefined; 
         }
       }
 
@@ -98,7 +97,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         <h1 className="text-3xl font-bold mb-4 text-destructive">Lesson Not Found</h1>
         <p className="text-muted-foreground mb-6">Sorry, we couldn't find the lesson you were looking for.</p>
         <Button asChild>
-          <Link href="/">
+          <Link href="/lessons">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to All Lessons
           </Link>
@@ -111,7 +110,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
     <div className="container mx-auto max-w-3xl py-8 px-4">
       <div className="mb-6">
         <Button asChild variant="outline">
-          <Link href="/">
+          <Link href="/lessons">
             <ArrowLeft className="mr-2 h-4 w-4" />
             All Lessons
           </Link>

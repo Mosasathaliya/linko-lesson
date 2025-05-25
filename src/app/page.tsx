@@ -1,74 +1,47 @@
 
 import Link from 'next/link';
-import { lessons } from '@/data/lessons';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
-export default function HomePage() {
+export default function WelcomePage() {
   return (
-    <div className="container mx-auto max-w-4xl py-8 px-4">
-      <header className="mb-12 text-center">
-        <h1 className="text-5xl font-bold text-primary mb-4">Welcome to Lingo Lessons!</h1>
-        <p className="text-xl text-muted-foreground">
-          Explore our interactive lessons to master new languages.
+    <div className="container mx-auto max-w-3xl py-12 px-4 flex flex-col items-center justify-center min-h-[calc(100vh-150px)] text-center">
+      <header className="mb-12">
+        <h1 className="text-5xl font-bold text-primary mb-6">
+          Welcome to Lingo Lessons!
+        </h1>
+        <p className="text-xl text-muted-foreground mb-10 max-w-xl mx-auto">
+          Embark on your journey to master English with our interactive lessons, tailored for Arabic speakers.
+          Let's learn together!
         </p>
+        <Button asChild size="lg" className="shadow-lg hover:shadow-primary/50 transition-shadow duration-300">
+          <Link href="/lessons">
+            Start Learning
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Link>
+        </Button>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {lessons.map((lesson) => {
-          let displayExplanation = "No description available.";
-          if (typeof lesson.arabic_explanation === 'string') {
-            if (lesson.arabic_explanation.length > 150) {
-              displayExplanation = lesson.arabic_explanation.substring(0, 150) + "...";
-            } else {
-              displayExplanation = lesson.arabic_explanation;
-            }
-          }
-
-          return (
-            <Link href={`/lessons/${lesson.lesson_id}`} key={lesson.lesson_id} legacyBehavior>
-              <a className="block hover:no-underline">
-                <Card className="h-full flex flex-col hover:shadow-xl transition-shadow duration-300 ease-in-out cursor-pointer group">
-                  <CardHeader>
-                    <div className="flex justify-between items-start mb-2">
-                      <CardTitle className="text-2xl group-hover:text-primary transition-colors">{lesson.title}</CardTitle>
-                      <Badge
-                        variant={lesson.level === 'Beginner' ? 'default' : lesson.level === 'Intermediate' ? 'outline' : 'destructive'}
-                        className={`
-                          ${lesson.level === 'Beginner' ? 'bg-accent text-accent-foreground' : ''}
-                          ${lesson.level === 'Intermediate' ? 'border-accent text-accent-foreground' : ''}
-                          ${lesson.level === 'Advanced' ? 'bg-orange-500 text-white' : ''}
-                          whitespace-nowrap
-                        `}
-                      >
-                        {lesson.level}
-                      </Badge>
-                    </div>
-                    <CardDescription className="text-sm text-muted-foreground">{lesson.topic}</CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex-grow">
-                    <p className="text-sm text-foreground/80 line-clamp-3">
-                      {displayExplanation}
-                    </p>
-                  </CardContent>
-                  <CardFooter className="mt-auto pt-4">
-                    <div className="flex items-center text-primary font-semibold group-hover:underline">
-                      Start Lesson
-                      <ArrowRight className="ml-2 h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
-                    </div>
-                  </CardFooter>
-                </Card>
-              </a>
-            </Link>
-          );
-        })}
-      </div>
-       {lessons.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-xl text-muted-foreground">No lessons available yet. Check back soon!</p>
+      <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+        <div className="p-6 bg-card rounded-lg shadow-md border border-border">
+          <h3 className="text-lg font-semibold text-accent mb-2">Interactive Exercises</h3>
+          <p className="text-sm text-card-foreground/80">
+            Practice what you learn with engaging exercises and get instant feedback.
+          </p>
         </div>
-      )}
+        <div className="p-6 bg-card rounded-lg shadow-md border border-border">
+          <h3 className="text-lg font-semibold text-accent mb-2">AI-Powered Explanations</h3>
+          <p className="text-sm text-card-foreground/80">
+            Clear grammar explanations in Arabic, generated by AI, just for you.
+          </p>
+        </div>
+        <div className="p-6 bg-card rounded-lg shadow-md border border-border">
+          <h3 className="text-lg font-semibold text-accent mb-2">Visual Learning</h3>
+          <p className="text-sm text-card-foreground/80">
+            AI-generated images to help you understand concepts and examples better.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

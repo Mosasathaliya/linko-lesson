@@ -1,3 +1,4 @@
+
 import type { FC } from 'react';
 import Link from 'next/link';
 
@@ -5,7 +6,7 @@ const AppHeader: FC = () => {
   return (
     <header className="bg-card border-b shadow-sm sticky top-0 z-50">
       <div className="container mx-auto flex items-center p-4 max-w-5xl">
-        <Link href="/" className="flex items-center hover:no-underline">
+        <Link href="/lessons" className="flex items-center hover:no-underline">
           <svg 
             xmlns="http://www.w3.org/2000/svg" 
             width="32" 
