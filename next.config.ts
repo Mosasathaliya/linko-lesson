@@ -16,6 +16,18 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'placehold.co',
+        port: '',
+        pathname: '/**',
+      },
+      { // For data URIs from AI image generation
+        protocol: 'data', 
+        hostname: '', // Hostname is not applicable for data URIs
+        port: '',
+        pathname: '/**' 
+      }
     ],
   },
 };

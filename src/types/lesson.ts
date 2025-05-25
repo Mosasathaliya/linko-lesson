@@ -2,6 +2,8 @@
 export interface LessonExample {
   english: string;
   arabic: string;
+  imagePrompt?: string; // Suggested prompt for image generation by AI
+  imageUrl?: string;    // URL of the AI-generated image
 }
 
 export interface InteractiveExercise {
@@ -31,4 +33,3 @@ export interface Lesson {
   common_mistakes_arabic?: string; // AI-generated Arabic common mistakes
   meta?: LessonMeta;
 }
-

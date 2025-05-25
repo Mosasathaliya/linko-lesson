@@ -4,6 +4,57 @@
 
 @layer base {
   :root {
+    /* Dark Blue Theme */
+    --background: 220 40% 12%; /* Dark Blue */
+    --foreground: 210 20% 90%; /* Light Gray/Blueish White text */
+
+    --card: 220 40% 18%; /* Slightly lighter dark blue for cards */
+    --card-foreground: 210 20% 90%;
+
+    --popover: 220 40% 15%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 39 100% 50%;   /* Orange FFA500 - kept for primary actions */
+    --primary-foreground: 210 100% 15%; /* Dark text on orange for contrast */
+
+    --secondary: 220 30% 25%; /* Darker secondary elements */
+    --secondary-foreground: 210 15% 80%;
+
+    --muted: 220 25% 30%; 
+    --muted-foreground: 210 15% 65%;
+
+    --accent: 200 70% 65%;    /* Brighter Blue for accents on dark background */
+    --accent-foreground: 220 100% 95%; /* Very light text on accent */
+
+    --destructive: 0 70% 60%; /* Red F08080 - kept for destructive actions */
+    --destructive-foreground: 0 0% 100%; /* White text on red */
+
+    --border: 220 30% 35%;
+    --input: 220 30% 22%;
+    --ring: 39 100% 50%;      /* Orange for focus rings */
+
+    --radius: 0.5rem;
+
+    /* Chart colors (can be adjusted if charts are used later) */
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    /* Sidebar specific colors (can be adjusted if a sidebar is added later) */
+    --sidebar-background: 220 40% 10%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 200 70% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 30% 20%;
+    --sidebar-accent-foreground: 210 15% 88%;
+    --sidebar-border: 220 30% 30%;
+    --sidebar-ring: 200 70% 55%;
+  }
+
+  /* Light theme override (if needed later, for now, we are dark by default) */
+  .light {
     --background: 0 0% 95%; /* Lighter gray */
     --foreground: 220 10% 15%; /* Dark blue-gray text */
 
@@ -31,72 +82,6 @@
     --border: 0 0% 88%;
     --input: 0 0% 92%;
     --ring: 39 100% 50%;      /* Orange for focus rings */
-
-    --radius: 0.5rem;
-
-    /* Chart colors (can be kept or adjusted if charts are used later) */
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-
-    /* Sidebar specific colors (can be kept or adjusted if a sidebar is added later) */
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 220 15% 10%; /* Dark desaturated blue */
-    --foreground: 0 0% 95%;    /* Light gray/white text */
-
-    --card: 220 15% 15%;    /* Slightly lighter dark for cards */
-    --card-foreground: 0 0% 95%;
-
-    --popover: 220 15% 15%;
-    --popover-foreground: 0 0% 95%;
-
-    --primary: 39 90% 55%;    /* Orange, slightly more vibrant for dark */
-    --primary-foreground: 220 15% 5%; /* Very dark for text on orange */
-
-    --secondary: 220 15% 20%;
-    --secondary-foreground: 0 0% 95%;
-
-    --muted: 220 15% 25%;
-    --muted-foreground: 0 0% 65%;
-
-    --accent: 200 60% 55%;    /* Blue, more vibrant for dark */
-    --accent-foreground: 0 0% 98%; /* White/very light blue */
-
-    --destructive: 0 70% 60%;  /* Red */
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 220 15% 25%;
-    --input: 220 15% 20%;
-    --ring: 39 90% 55%;       /* Orange for focus rings */
-
-    /* Chart colors for dark theme */
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-
-    /* Sidebar specific colors for dark theme */
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
 

@@ -2,11 +2,12 @@
 import type { Metadata } from 'next';
 import { lessons } from '@/data/lessons';
 import LessonDisplay from '@/components/lesson/LessonDisplay';
-import type { Lesson } from '@/types/lesson';
+import type { Lesson, LessonExample } from '@/types/lesson';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
-import { generateLessonContent } from '@/ai/flows/generate-lesson-content'; 
+import { generateLessonContent } from '@/ai/flows/generate-lesson-content';
+import { generateExampleImage } from '@/ai/flows/generate-example-image-flow';
 
 interface LessonPageProps {
   params: {
@@ -35,27 +36,12 @@ export async function generateMetadata({ params }: LessonPageProps): Promise<Met
   };
 }
 
-export default async function LessonPage({ params }: LessonPageProps) {
-  let lessonData = lessons.find((l) => l.lesson_id === params.lesson_id);
+async function getLessonData(lessonId: string): Promise<Lesson | null> {
+  const baseLessonData = lessons.find((l) => l.lesson_id === lessonId);
+  if (!baseLessonData) return null;
 
-  if (!lessonData) {
-    return (
-      <div className="container mx-auto max-w-3xl py-8 px-4 text-center">
-        <h1 className="text-3xl font-bold mb-4">Lesson Not Found</h1>
-        <p className="text-muted-foreground mb-6">Sorry, we couldn't find the lesson you were looking for.</p>
-        <Button asChild>
-          <Link href="/">
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to All Lessons
-          </Link>
-        </Button>
-      </div>
-    );
-  }
-
-  // Create a mutable copy of the lesson data
-  let lesson: Lesson = { ...lessonData };
-
+  // Create a mutable copy
+  let lesson: Lesson = JSON.parse(JSON.stringify(baseLessonData));
 
   if (lesson.meta?.aiGeneratedContentRequired && lesson.meta.englishGrammarTopic) {
     try {
@@ -66,17 +52,55 @@ export default async function LessonPage({ params }: LessonPageProps) {
       });
       
       lesson.arabic_explanation = aiContent.arabicExplanation;
-      lesson.examples = aiContent.examples;
+      lesson.examples = aiContent.examples.map(ex => ({...ex, imageUrl: undefined })); // Initialize imageUrl
       lesson.additional_notes_arabic = aiContent.additionalNotesInArabic;
       lesson.common_mistakes_arabic = aiContent.commonMistakesInArabic;
 
+      // Generate images for examples
+      const imageGenerationPromises = lesson.examples.map(async (example) => {
+        if (example.imagePrompt) {
+          try {
+            const imageOutput = await generateExampleImage({ imagePrompt: example.imagePrompt });
+            return { ...example, imageUrl: imageOutput.imageDataUri };
+          } catch (imgError) {
+            console.error(`Failed to generate image for prompt "${example.imagePrompt}":`, imgError);
+            return { ...example, imageUrl: undefined }; // Keep imageUrl undefined on error
+          }
+        }
+        return example;
+      });
+      lesson.examples = await Promise.all(imageGenerationPromises);
+
     } catch (error) {
       console.error("Failed to generate AI content for lesson:", lesson.lesson_id, error);
-      lesson.arabic_explanation = `Sorry, we couldn't load the detailed explanation for this lesson at the moment. The topic is: ${lesson.meta.englishGrammarTopic}. Please try again later. (عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس في الوقت الحالي. الموضوع هو: ${lesson.meta.englishGrammarTopic}. يرجى المحاولة مرة أخرى لاحقًا.)`;
-      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة." }];
+      // Provide user-friendly error messages in Arabic within the lesson content itself
+      const topic = lesson.meta.englishGrammarTopic || "this topic";
+      lesson.arabic_explanation = `عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس (${topic}) في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.`;
+      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة.", imagePrompt: "error loading" }];
       lesson.additional_notes_arabic = "عذرا، لم نتمكن من تحميل الملاحظات الإضافية باللغة العربية حاليا.";
       lesson.common_mistakes_arabic = "عذرا، لم نتمكن من تحميل الأخطاء الشائعة باللغة العربية حاليا.";
     }
+  }
+  return lesson;
+}
+
+
+export default async function LessonPage({ params }: LessonPageProps) {
+  const lesson = await getLessonData(params.lesson_id);
+
+  if (!lesson) {
+    return (
+      <div className="container mx-auto max-w-3xl py-8 px-4 text-center">
+        <h1 className="text-3xl font-bold mb-4 text-destructive">Lesson Not Found</h1>
+        <p className="text-muted-foreground mb-6">Sorry, we couldn't find the lesson you were looking for.</p>
+        <Button asChild>
+          <Link href="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to All Lessons
+          </Link>
+        </Button>
+      </div>
+    );
   }
 
   return (
@@ -93,4 +117,3 @@ export default async function LessonPage({ params }: LessonPageProps) {
     </div>
   );
 }
-

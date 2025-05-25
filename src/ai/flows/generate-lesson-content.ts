@@ -1,8 +1,8 @@
 
 'use server';
 /**
- * @fileOverview Generates lesson content (Arabic explanation, English examples, Arabic additional notes, and Arabic common mistakes)
- * for English grammar topics targeted at Arabic-speaking students.
+ * @fileOverview Generates lesson content (Arabic explanation, English examples with Arabic translations and image prompts,
+ * Arabic additional notes, and Arabic common mistakes) for English grammar topics targeted at Arabic-speaking students.
  *
  * - generateLessonContent - A function that generates the lesson content.
  * - GenerateLessonContentInput - The input type for the generateLessonContent function.
@@ -10,7 +10,6 @@
  */
 
 import {ai} from '@/ai/genkit';
-import type { LessonExample } from '@/types/lesson';
 import {z} from 'genkit';
 
 const GenerateLessonContentInputSchema = z.object({
@@ -25,7 +24,8 @@ const GenerateLessonContentOutputSchema = z.object({
   examples: z.array(z.object({
     english: z.string().describe('An English example sentence demonstrating the grammar topic.'),
     arabic: z.string().describe('The Arabic translation of the English example sentence.'),
-  })).describe('3-5 clear English example sentences illustrating the grammar topic, each with its Arabic translation.'),
+    imagePrompt: z.string().optional().describe('A concise prompt (3-7 words) for an image generation AI to create a visual for this example. Focus on key nouns and verbs.'),
+  })).describe('3-5 clear English example sentences illustrating the grammar topic, each with its Arabic translation and an image prompt.'),
   additionalNotesInArabic: z.string().optional().describe('Helpful additional notes related to the grammar topic, written entirely in Arabic, suitable for the student level. This should be a paragraph or two.'),
   commonMistakesInArabic: z.string().optional().describe('Common mistakes Arabic-speaking students make related to this grammar topic, explained entirely in Arabic with examples if appropriate. This should be a paragraph or two.'),
 });
@@ -42,7 +42,7 @@ The target students are at the "{{lessonLevel}}" proficiency level.
 
 Please provide the following:
 1.  **Arabic Explanation (arabicExplanation)**: A clear, detailed, and comprehensive explanation of "{{englishGrammarTopic}}". This explanation MUST be entirely in Arabic. It should be easy for a {{lessonLevel}} Arabic-speaking student to understand. Cover the main rules, usage contexts, and any important nuances.
-2.  **Examples (examples)**: Provide 3 to 5 distinct English example sentences that clearly illustrate the "{{englishGrammarTopic}}". For each English example, also provide its accurate Arabic translation. Ensure each object in the array has an 'english' field and an 'arabic' field.
+2.  **Examples (examples)**: Provide 3 to 5 distinct English example sentences that clearly illustrate the "{{englishGrammarTopic}}". For each English example, also provide its accurate Arabic translation. Crucially, for each example, also provide a concise 'imagePrompt' (3-7 words, e.g., 'cat on table', 'boy reading book') that an image generation AI can use to create a visual representation of the sentence. These prompts should be descriptive and focus on key elements, suitable for an image generation model. Ensure each object in the array has 'english', 'arabic', and 'imagePrompt' fields.
 3.  **Additional Notes in Arabic (additionalNotesInArabic)**: Provide helpful additional notes or tips related to the "{{englishGrammarTopic}}". These notes MUST be entirely in Arabic and should be concise and easy for a {{lessonLevel}} student to understand.
 4.  **Common Mistakes in Arabic (commonMistakesInArabic)**: Describe common mistakes that Arabic-speaking students often make when learning or using "{{englishGrammarTopic}}". This explanation MUST be entirely in Arabic. Include examples of mistakes and their corrections if possible.
 
@@ -64,12 +64,15 @@ const generateLessonContentFlow = ai.defineFlow(
     if (!output) {
       throw new Error('AI failed to generate lesson content.');
     }
-    // Ensure examples are well-formed, sometimes AI might return fewer than expected or malformed.
+    
     if (!output.examples || output.examples.length === 0) {
-        // Add a default example or handle as an error if critical
-        // For now, let's ensure the structure is at least an empty array if AI fails here.
-        // A more robust solution might involve retrying or logging.
-        output.examples = [{english: "Example placeholder.", arabic: "مثال مؤقت."}];
+        output.examples = [{english: "Example placeholder.", arabic: "مثال مؤقت.", imagePrompt: "placeholder image"}];
+    } else {
+      // Ensure all examples have an imagePrompt, even if AI forgets
+      output.examples = output.examples.map(ex => ({
+        ...ex,
+        imagePrompt: ex.imagePrompt || `${ex.english.split(" ").slice(0,3).join(" ")} illustration` // Fallback prompt
+      }));
     }
     return output;
   }
@@ -78,4 +81,3 @@ const generateLessonContentFlow = ai.defineFlow(
 export async function generateLessonContent(input: GenerateLessonContentInput): Promise<GenerateLessonContentOutput> {
   return generateLessonContentFlow(input);
 }
-
