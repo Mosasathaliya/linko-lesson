@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { FC } from 'react';
@@ -8,7 +9,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Loader2, CheckCircle, XCircle, MessageSquareHeart } from 'lucide-react';
-import { getExerciseFeedback, type ExerciseFeedbackInput } from '@/ai/flows/exercise-feedback'; // Assuming correct path
+import { getExerciseFeedback, type ExerciseFeedbackInput } from '@/ai/flows/exercise-feedback';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '../ui/card';
 
 interface MultipleChoiceExerciseProps {
@@ -41,12 +42,14 @@ const MultipleChoiceExercise: FC<MultipleChoiceExerciseProps> = ({ exercise, les
           lessonInteractiveExercises: [{ ...exercise, user_answer: selectedAnswer }],
           lessonAdditionalNotes: lesson.additional_notes,
           lessonCommonMistakes: lesson.common_mistakes,
+          lessonAdditionalNotesArabic: lesson.additional_notes_arabic,
+          lessonCommonMistakesArabic: lesson.common_mistakes_arabic,
         };
         const feedbackResponse = await getExerciseFeedback(feedbackInput);
         setAiFeedback(feedbackResponse.feedback);
       } catch (error) {
         console.error("Error fetching AI feedback:", error);
-        setAiFeedback("Sorry, I couldn't get feedback at this time. Please try again later.");
+        setAiFeedback("عذرًا، لم أتمكن من الحصول على الملاحظات في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.");
       }
     });
   };
@@ -105,24 +108,24 @@ const MultipleChoiceExercise: FC<MultipleChoiceExerciseProps> = ({ exercise, les
           <Alert variant={isCorrect ? "default" : "destructive"} className={isCorrect ? "border-green-500 bg-green-50 dark:bg-green-900/30 dark:border-green-700" : ""}>
             {isCorrect ? <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" /> : <XCircle className="h-5 w-5 text-destructive" />}
             <AlertTitle className={isCorrect ? "text-green-700 dark:text-green-300" : "text-destructive-foreground"}>
-              {isCorrect ? "Correct!" : "Incorrect."}
+              {isCorrect ? "Correct! (صحيح!)" : "Incorrect. (غير صحيح.)"}
             </AlertTitle>
-            {!isCorrect && <AlertDescription>The correct answer is: <strong>{exercise.correct_answer}</strong></AlertDescription>}
+            {!isCorrect && <AlertDescription>The correct answer is (الإجابة الصحيحة هي): <strong>{exercise.correct_answer}</strong></AlertDescription>}
           </Alert>
         )}
 
         {isLoading && !aiFeedback && (
            <div className="flex items-center text-muted-foreground">
              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-             <span>Getting feedback from AI tutor...</span>
+             <span>Getting feedback from AI tutor... (جاري الحصول على تقييم المعلم الذكي...)</span>
            </div>
         )}
 
         {aiFeedback && (
           <Alert variant="default" className="mt-4 border-accent bg-accent/10 dark:bg-accent/20">
-            <MessageSquareHeart className="h-5 w-5 text-accent" />
-            <AlertTitle className="text-accent-foreground">AI Tutor Feedback</AlertTitle>
-            <AlertDescription className="text-accent-foreground/80 whitespace-pre-line">
+            <MessageSquareHeart className="h-5 w-5 text-primary" /> {/* Changed icon color to primary for better visibility */}
+            <AlertTitle className="text-accent-foreground">AI Tutor Feedback (تقييم المعلم الذكي)</AlertTitle>
+            <AlertDescription className="text-accent-foreground/80 whitespace-pre-line text-right" dir="rtl">
               {aiFeedback}
             </AlertDescription>
           </Alert>

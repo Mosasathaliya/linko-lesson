@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -34,12 +35,15 @@ const ExerciseFeedbackInputSchema = z.object({
   ).describe('Interactive exercises in the lesson.'),
   lessonAdditionalNotes: z.string().optional().describe('Additional notes for the lesson.'),
   lessonCommonMistakes: z.string().optional().describe('Common mistakes students make in the lesson.'),
+  // Adding Arabic notes and mistakes to provide fuller context to the AI if available
+  lessonAdditionalNotesArabic: z.string().optional().describe('Additional notes for the lesson in Arabic.'),
+  lessonCommonMistakesArabic: z.string().optional().describe('Common mistakes students make in the lesson in Arabic.'),
 });
 
 export type ExerciseFeedbackInput = z.infer<typeof ExerciseFeedbackInputSchema>;
 
 const ExerciseFeedbackOutputSchema = z.object({
-  feedback: z.string().describe('AI-powered feedback on the user\'s answer, referencing specific sections of the lesson material.'),
+  feedback: z.string().describe('AI-powered feedback on the user\'s answer, referencing specific sections of the lesson material. This feedback should be primarily in Arabic.'),
 });
 
 export type ExerciseFeedbackOutput = z.infer<typeof ExerciseFeedbackOutputSchema>;
@@ -53,27 +57,39 @@ const prompt = ai.definePrompt({
   input: {schema: ExerciseFeedbackInputSchema},
   output: {schema: ExerciseFeedbackOutputSchema},
   prompt: `You are an AI-powered tutor providing feedback to students on their answers to language learning exercises.
+Your primary language for feedback MUST be ARABIC. You can use English for specific grammar terms if necessary, but explanations and clarifications should be in Arabic.
 
-  The student is currently working on a lesson titled "{{lessonTitle}}" on the topic of "{{lessonTopic}}" at the "{{lessonLevel}}" level.
-  Here is the Arabic explanation of the lesson: "{{lessonArabicExplanation}}".
-  Here are some examples from the lesson:
-  {{#each lessonExamples}}
-  - English: "{{this.english}}", Arabic: "{{this.arabic}}"
-  {{/each}}
-  Here are the additional notes for the lesson: "{{lessonAdditionalNotes}}".
-  Here are common mistakes students make: "{{lessonCommonMistakes}}".
+The student is currently working on a lesson titled "{{lessonTitle}}" on the topic of "{{lessonTopic}}" at the "{{lessonLevel}}" level.
+Here is the Arabic explanation of the lesson: "{{lessonArabicExplanation}}".
+Here are some examples from the lesson:
+{{#each lessonExamples}}
+- English: "{{this.english}}", Arabic: "{{this.arabic}}"
+{{/each}}
+{{#if lessonAdditionalNotesArabic}}
+Here are additional notes in Arabic: "{{lessonAdditionalNotesArabic}}"
+{{else if lessonAdditionalNotes}}
+Here are additional notes (in English, translate if needed for context): "{{lessonAdditionalNotes}}"
+{{/if}}
+{{#if lessonCommonMistakesArabic}}
+Here are common mistakes in Arabic: "{{lessonCommonMistakesArabic}}"
+{{else if lessonCommonMistakes}}
+Here are common mistakes (in English, translate if needed for context): "{{lessonCommonMistakes}}"
+{{/if}}
 
-  Now, consider the following interactive exercise and the student's answer:
-  {{#each lessonInteractiveExercises}}
-  Question: "{{this.question}}"
-  {{#if this.choices}}
-  Choices: {{#each this.choices}}"{{this}}" {{/each}}
-  {{/if}}
-  Correct Answer: "{{this.correct_answer}}"
-  Your Answer: "{{this.user_answer}}"
-  {{/each}}
+Now, consider the following interactive exercise and the student's answer:
+{{#each lessonInteractiveExercises}}
+Question: "{{this.question}}"
+{{#if this.choices}}
+Choices: {{#each this.choices}}"{{this}}" {{/each}}
+{{/if}}
+Correct Answer: "{{this.correct_answer}}"
+Your Answer: "{{this.user_answer}}"
+{{/each}}
 
-  Provide targeted feedback to the student, referencing specific sections of the lesson material to reinforce understanding. Be encouraging and helpful.
+Provide targeted feedback to the student IN ARABIC.
+If the student's answer is correct, congratulate them in Arabic and perhaps offer a small additional tip or encouragement in Arabic.
+If the student's answer is incorrect, explain IN ARABIC why it's incorrect, clarify the correct answer IN ARABIC, and reference specific sections of the lesson material (like the Arabic explanation or examples) to reinforce understanding. Be encouraging and helpful.
+Ensure your entire feedback is in Arabic.
 `,
 });
 
