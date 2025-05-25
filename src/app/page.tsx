@@ -18,21 +18,17 @@ export default function LessonsPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {lessons.map((lesson) => {
           let displayExplanation: string;
-          if (lesson.meta?.englishGrammarTopic) {
-            // AI will generate content. `lesson.arabic_explanation` (if present in lessons.ts) is a short English placeholder for the card.
-            if (typeof lesson.arabic_explanation === 'string' && lesson.arabic_explanation.length > 0) {
-              displayExplanation = lesson.arabic_explanation; // Use the placeholder directly.
-            } else {
-              // Fallback if placeholder is missing or not a string
-              displayExplanation = `AI-powered lesson on ${lesson.topic}.`;
+          // lesson.arabic_explanation in lessons.ts is a placeholder for the card.
+          // AI generates the full Arabic explanation when the lesson is viewed.
+          if (typeof lesson.arabic_explanation === 'string' && lesson.arabic_explanation.length > 0) {
+            displayExplanation = lesson.arabic_explanation;
+            // Optionally truncate if these placeholders can be long
+            if (displayExplanation.length > 150) {
+                displayExplanation = displayExplanation.substring(0, 147) + "...";
             }
           } else {
-            // No AI for main content. `lesson.arabic_explanation` is the actual content from lessons.ts.
-            if (typeof lesson.arabic_explanation === 'string' && lesson.arabic_explanation.length > 0) {
-              displayExplanation = lesson.arabic_explanation.substring(0, 150) + (lesson.arabic_explanation.length > 150 ? "..." : "");
-            } else {
-              displayExplanation = `Learn more about ${lesson.topic}.`;
-            }
+            // Fallback if placeholder is missing or not a string
+            displayExplanation = `Tap to learn about ${lesson.topic}. AI will generate the details.`;
           }
 
           return (
