@@ -97,7 +97,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
         <h1 className="text-3xl font-bold mb-4 text-destructive">Lesson Not Found</h1>
         <p className="text-muted-foreground mb-6">Sorry, we couldn't find the lesson you were looking for.</p>
         <Button asChild>
-          <Link href="/lessons">
+          <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to All Lessons
           </Link>
@@ -110,7 +110,7 @@ export default async function LessonPage({ params }: LessonPageProps) {
     <div className="container mx-auto max-w-3xl py-8 px-4">
       <div className="mb-6">
         <Button asChild variant="outline">
-          <Link href="/lessons">
+          <Link href="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
             All Lessons
           </Link>
