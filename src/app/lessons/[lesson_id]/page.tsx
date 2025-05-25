@@ -17,11 +17,9 @@ interface LessonPageProps {
 export const dynamicParams = true;
 
 export async function generateStaticParams() {
-  return lessons
-    .filter(lesson => !lesson.meta?.aiGeneratedContentRequired)
-    .map((lesson) => ({
-      lesson_id: lesson.lesson_id,
-    }));
+  return lessons.map((lesson) => ({
+    lesson_id: lesson.lesson_id,
+  }));
 }
 
 export async function generateMetadata({ params }: LessonPageProps): Promise<Metadata> {
@@ -43,33 +41,44 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
 
   let lesson: Lesson = JSON.parse(JSON.stringify(baseLessonData)); // Deep copy
 
-  if (lesson.meta?.aiGeneratedContentRequired && lesson.meta.englishGrammarTopic) {
+  // Always attempt AI generation if englishGrammarTopic is present
+  if (lesson.meta?.englishGrammarTopic) {
     try {
       const aiContent = await generateLessonContent({
         lessonTitle: lesson.title,
         englishGrammarTopic: lesson.meta.englishGrammarTopic,
         lessonLevel: lesson.level,
-        englishAdditionalNotes: lesson.additional_notes, // Pass existing English notes
-        englishCommonMistakes: lesson.common_mistakes, // Pass existing English mistakes
+        englishAdditionalNotes: lesson.additional_notes, 
+        englishCommonMistakes: lesson.common_mistakes, 
       });
       
       lesson.arabic_explanation = aiContent.arabicExplanation;
       lesson.examples = aiContent.examples.map(ex => ({
         english: ex.english,
         arabic: ex.arabic,
+        // imagePrompt will come from aiContent if the flow provides it
+        imagePrompt: ex.imagePrompt, 
       }));
       lesson.additional_notes_arabic = aiContent.additionalNotesInArabic;
       lesson.common_mistakes_arabic = aiContent.commonMistakesInArabic;
+      // main_image_prompt_for_ai would also come from aiContent if that feature is active
+      // lesson.main_image_prompt_for_ai = aiContent.mainImagePrompt; 
+
 
     } catch (error) {
       console.error("Failed to generate AI content for lesson:", lesson.lesson_id, error);
       const topic = lesson.meta.englishGrammarTopic || "this topic";
+      // Fallback content if AI generation fails
       lesson.arabic_explanation = `عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس (${topic}) في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.`;
       lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة." }];
       lesson.additional_notes_arabic = "عذرا، لم نتمكن من تحميل الملاحظات الإضافية باللغة العربية حاليا.";
       lesson.common_mistakes_arabic = "عذرا، لم نتمكن من تحميل الأخطاء الشائعة باللغة العربية حاليا.";
     }
   }
+  // If no englishGrammarTopic, it implies pre-filled content should be used as is,
+  // or it's a lesson type not requiring this specific AI flow.
+  // However, with the new requirement, all lessons should ideally have an englishGrammarTopic.
+  
   return lesson;
 }
 

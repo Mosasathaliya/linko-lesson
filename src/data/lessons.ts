@@ -9,40 +9,12 @@ export const lessons: Lesson[] = [
     topic: "Grammar",
     topic_arabic: "قواعد",
     level: "Beginner",
-    arabic_explanation: `حروف الجر المكانية (Prepositions of Place) هي كلمات أساسية لوصف المواقع والعلاقات المكانية بين الأشياء والأشخاص. تُستخدم لتحديد أين يوجد شيء ما أو شخص ما. من المهم فهم الفروق الدقيقة بينها.
-
-أمثلة شائعة لكيفية استخدامها:
-- لوصف شيء على سطح: نستخدم *'on'* (على).
-- لوصف شيء بداخل شيء آخر: نستخدم *'in'* (في).
-- لوصف شيء أسفل شيء آخر: نستخدم *'under'* (تحت).
-- لوصف شيء بالقرب من شيء آخر: نستخدم *'next to'* (بجانب) أو *'near'* (قرب).
-- لوصف شيء عند نقطة محددة: نستخدم *'at'* (عند).
-- لوصف شيء بين شيئين: نستخدم *'between'* (بين).
-- لوصف شيء فوق شيء آخر دون تلامس مباشر غالبًا: نستخدم *'above'* (فوق).
-- لوصف شيء خلف شيء آخر: نستخدم *'behind'* (خلف).
-- لوصف شيء أمام شيء آخر: نستخدم *'in front of'* (أمام).
-- لوصف شيء ضمن مجموعة أو بين عدة أشياء: نستخدم *'among'* (بين - لثلاثة أشياء أو أكثر).
-- لوصف شيء يحيط بشيء آخر: نستخدم *'around'* (حول).
-- لوصف شيء في الجهة المقابلة لشيء آخر: نستخدم *'opposite'* (مقابل).
-- لوصف شيء بعيد عن شيء آخر: نستخدم *'far from'* (بعيد عن).
-
-فهم هذه الحروف واستخدامها بشكل صحيح ضروري للتعبير عن المكان بدقة. التدرب على جمل متنوعة يساعد على ترسيخ الفهم.`,
+    // This pre-filled explanation will be overridden by AI generation
+    arabic_explanation: `حروف الجر المكانية (Prepositions of Place) هي كلمات أساسية لوصف المواقع والعلاقات المكانية بين الأشياء والأشخاص. تُستخدم لتحديد أين يوجد شيء ما أو شخص ما. من المهم فهم الفروق الدقيقة بينها. أمثلة شائعة...`,
+    // These pre-filled examples will be overridden by AI generation
     examples: [
       { english: "The cat is *on* the table.", arabic: "القط *على* الطاولة." },
       { english: "The book is *under* the chair.", arabic: "الكتاب *تحت* الكرسي." },
-      { english: "My keys are *in* the drawer.", arabic: "مفاتيحّي *في* الدرج." },
-      { english: "The picture is *on* the wall.", arabic: "الصورة *على* الحائط." },
-      { english: "He is waiting *at* the bus stop.", arabic: "هو ينتظر *عند* محطة الحافلات." },
-      { english: "The shoes are *next to* the door.", arabic: "الأحذية *بجانب* الباب." },
-      { english: "The park is *near* our house.", arabic: "الحديقة *قرب* منزلنا." },
-      { english: "The pen is *between* the notebook and the laptop.", arabic: "القلم *بين* الدفتر والكمبيوتر المحمول." },
-      { english: "The lamp is *above* the desk.", arabic: "المصباح *فوق* المكتب." },
-      { english: "The garden is *behind* the house.", arabic: "الحديقة *خلف* المنزل." },
-      { english: "The car is parked *in front of* the building.", arabic: "السيارة متوقفة *أمام* المبنى." },
-      { english: "She found her keys *among* the books.", arabic: "وجدت مفاتيحها *بين* الكتب." },
-      { english: "The children are playing *around* the tree.", arabic: "الأطفال يلعبون *حول* الشجرة." },
-      { english: "The bank is *opposite* the supermarket.", arabic: "البنك *مقابل* السوبر ماركت." },
-      { english: "The airport is *far from* the city center.", arabic: "المطار *بعيد عن* وسط المدينة." }
     ],
     interactive_exercises: [
       {
@@ -58,10 +30,11 @@ export const lessons: Lesson[] = [
         correct_answer: "in"
       }
     ],
-    additional_notes: "Keep in mind that a preposition like *at* or *next to* also works for location, but is slightly more specific. 'At' often denotes a specific point (e.g., *at* the corner) or a general area/building (e.g., *at* the school, *at* the park). 'Near' implies close proximity without direct contact, while 'next to' suggests being immediately beside something. 'Above' often implies a separation, while 'on' implies contact. 'Between' is typically for two items, while 'among' is for three or more. Pay attention to context and practice with various sentences to grasp these nuances!",
-    additional_notes_arabic: "تذكر أن حرف جر مثل 'at' أو 'next to' يعمل أيضًا للموقع، ولكنه أكثر تحديدًا قليلاً. غالبًا ما تشير 'At' إلى نقطة معينة (على سبيل المثال، 'at' الزاوية) أو منطقة عامة / مبنى (على سبيل المثال، 'at' المدرسة، 'at' الحديقة). تعني 'Near' القرب الشديد دون تلامس مباشر، بينما تشير 'next to' إلى كون الشيء بجوار شيء آخر مباشرة. غالبًا ما تعني 'Above' انفصالًا، بينما تعني 'on' التلامس. عادةً ما تكون 'Between' لعنصرين، بينما تكون 'among' لثلاثة عناصر أو أكثر. انتبه إلى السياق وتدرب على جمل متنوعة لفهم هذه الفروق الدقيقة!",
-    common_mistakes: "Students frequently interchange prepositions like 'in', 'on', and 'at'. Another common area of confusion is between 'under' and 'below', or 'over' and 'above'. While often similar, there can be subtle differences in usage. Also, be careful with 'between' (for two items) versus 'among' (for a group). Check pronunciation carefully in spoken English to spot these differences, as subtle sound changes can alter meaning.",
-    common_mistakes_arabic: "كثيراً ما يخلط الطلاب بين حروف الجر مثل 'in' و 'on' و 'at'. وهناك مجال آخر شائع للالتباس وهو بين 'under' و 'below'، أو 'over' و 'above'. في حين أنها غالبًا ما تكون متشابهة، يمكن أن تكون هناك اختلافات دقيقة في الاستخدام. أيضًا، كن حذرًا مع 'between' (لعنصرين) مقابل 'among' (لمجموعة). تحقق من النطق بعناية في اللغة الإنجليزية المنطوقة لاكتشاف هذه الاختلافات، حيث يمكن أن تغير التغييرات الطفيفة في الصوت المعنى."
+    additional_notes: "Remember 'at' for specific points, 'near' for proximity, 'next to' for beside. 'Above' vs 'on', 'between' vs 'among'.",
+    common_mistakes: "Confusing 'in', 'on', 'at'. Using 'between' for more than two items.",
+    meta: {
+      englishGrammarTopic: "Prepositions of Place (e.g., in, on, under, next to, between, above, behind, in front of, among, around, opposite, far from)"
+    }
   },
   {
     lesson_id: "present-simple-tense-beginner",
@@ -87,7 +60,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Present Simple Tense (affirmative, negative, and interrogative forms for I, you, we, they, he, she, it)"
     },
     additional_notes: "Remember the 's' for he/she/it in affirmative sentences!",
@@ -117,7 +89,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "English Nouns: Introduction to common and proper nouns, singular and plural forms (regular and common irregulars), and basic countable/uncountable nouns."
     },
     additional_notes: "Proper nouns always start with a capital letter. Pay attention to irregular plural forms.",
@@ -147,7 +118,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Subject Pronouns (I, you, he, she, it, we, they) and Object Pronouns (me, you, him, her, it, us, them) in English sentences: their forms and functions."
     },
     additional_notes: "Subject pronouns usually come before the verb. Object pronouns usually come after the verb or a preposition.",
@@ -177,7 +147,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "The verb 'to be' (am, is, are) in present simple and common action verbs in English (e.g., eat, drink, play, read, write), focusing on their present simple forms."
     },
     additional_notes: "The verb 'to be' changes form depending on the subject (I am, you are, he/she/it is, we are, they are).",
@@ -207,7 +176,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Introduction to descriptive adjectives in English: what they are, their function in describing nouns, common examples (e.g., big, small, happy, sad, red, blue), and their typical placement before a noun or after the verb 'to be'."
     },
     additional_notes: "Adjectives make your sentences more interesting and informative!",
@@ -237,7 +205,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Possessive Adjectives (my, your, his, her, its, our, their) and their use with nouns."
     },
     additional_notes: "Possessive adjectives show ownership and come before a noun.",
@@ -267,7 +234,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Demonstrative pronouns and adjectives (this, that, these, those) to point out specific people or things based on proximity."
     },
     additional_notes: "'This' and 'these' are for things near. 'That' and 'those' are for things far.",
@@ -297,7 +263,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Forming yes/no questions and Wh-questions with the verb 'to be' (am, is, are) in the present simple by inverting subject and verb."
     },
     additional_notes: "For questions, the verb 'to be' comes before the subject.",
@@ -327,7 +292,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Forming yes/no questions and Wh-questions with auxiliary verbs 'do' and 'does' for present simple action verbs, using the base form of the main verb."
     },
     additional_notes: "Use 'do' with I/you/we/they and 'does' with he/she/it. The main verb stays in its base form.",
@@ -351,7 +315,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Common adverbs of frequency (always, usually, often, sometimes, rarely, never) and their typical placement in sentences (before main verbs, after 'to be')."
     },
     additional_notes: "Placement: Adverbs of frequency usually go before the main verb, but after the verb 'to be'.",
@@ -381,7 +344,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Using 'there is' (for singular and uncountable nouns) and 'there are' (for plural nouns) to indicate the existence or presence of something, including question and negative forms."
     },
     additional_notes: "Use 'there is' for singular nouns and 'there are' for plural nouns.",
@@ -405,7 +367,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Introduction to countable nouns (can be counted, have plural forms, use a/an) and uncountable nouns (cannot be counted, no plural form, do not use a/an)."
     },
     additional_notes: "Countable nouns can be singular or plural. Uncountable nouns are always singular.",
@@ -429,7 +390,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Forming and using imperative sentences (base form of the verb) for commands, requests (often with 'please'), and instructions. Negative imperatives (Don't + base form)."
     },
     additional_notes: "Imperatives use the base form of the verb. The subject 'you' is usually implied.",
@@ -459,7 +419,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "English Articles (a, an, the): Usage for specific and non-specific nouns, first and subsequent mentions, unique items, and general concepts. Also covering cases with no article."
     },
     additional_notes: "Pay attention to vowel sounds for 'a' vs 'an', not just the letter. 'The' is used for specific items known to both speaker and listener.",
@@ -489,7 +448,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Past Simple Tense in English: Forming regular (-ed) and common irregular past tense verbs, usage for completed actions in the past (affirmative, negative 'did not + base verb', and interrogative 'Did + subject + base verb?')."
     },
     additional_notes: "Remember the auxiliary verb 'did' for negatives and questions in Past Simple (except with 'to be'). Many common verbs are irregular in the past simple.",
@@ -519,7 +477,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Forming and using comparative (e.g., bigger, more beautiful) and superlative (e.g., biggest, most beautiful) adjectives in English to compare two or more nouns. Rules for short and long adjectives, and irregular forms."
     },
     additional_notes: "For short adjectives, add '-er' (comparative) and '-est' (superlative). For longer adjectives, use 'more' and 'most'. Some adjectives have irregular forms (e.g., good-better-best).",
@@ -543,7 +500,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Present Continuous Tense (am/is/are + verb-ing): form, use for actions happening now, temporary situations, and future plans (arrangements)."
     },
     additional_notes: "Used for actions happening at the moment of speaking or around the present time.",
@@ -567,7 +523,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Past Continuous Tense (was/were + verb-ing): form, use for actions in progress at a specific time in the past, or actions interrupted by another past action (Past Simple)."
     },
     additional_notes: "Often used to set the scene for another action in the past.",
@@ -591,7 +546,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Future Simple Tense: 'will' for predictions, spontaneous decisions, promises, offers; 'be going to' for plans, intentions, and predictions based on present evidence."
     },
     additional_notes: "'Will' is often used for spontaneous decisions; 'going to' for prior plans.",
@@ -615,7 +569,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Possessive Pronouns (mine, yours, his, hers, its, ours, theirs) and their use to replace a possessive adjective + noun, showing ownership without a following noun."
     },
     additional_notes: "Possessive pronouns stand alone and do not precede a noun.",
@@ -639,7 +592,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Reflexive Pronouns (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves) used when the subject and the object of a verb are the same person or thing, or for emphasis."
     },
     additional_notes: "Reflexive pronouns reflect the action back to the subject.",
@@ -663,7 +615,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Adverbs of Manner (e.g., quickly, carefully, well): how they are formed (often by adding -ly to adjectives), their placement, and how they describe how an action is performed."
     },
     additional_notes: "Many adverbs of manner end in '-ly'. They usually go after the main verb or object.",
@@ -687,7 +638,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Zero Conditional (If/When + present simple, ... present simple): structure and use for expressing general truths, facts, habits, and scientific laws that are always true."
     },
     additional_notes: "Used for situations that are always true.",
@@ -711,7 +661,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Using quantifiers 'some' (typically in affirmative sentences and offers/requests), 'any' (typically in negative sentences and questions), 'no' (in affirmative sentences to mean not any) with countable and uncountable nouns."
     },
     additional_notes: "'Some' is also used in questions when offering or requesting something.",
@@ -735,7 +684,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Detailed use of prepositions of time 'in' (for longer periods: months, years, seasons, parts of the day like 'in the morning'), 'on' (for specific days and dates: 'on Monday', 'on July 4th'), 'at' (for specific times of day, night, weekend: 'at 5 PM', 'at night')."
     },
     additional_notes: "Remember 'in the morning/afternoon/evening' but 'at night'.",
@@ -765,7 +713,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Modal Verbs in English (can, could, may, might, must, should, will, would, shall, ought to): Explaining their functions for ability, permission, possibility, speculation, obligation, advice, necessity, prohibition, and future/conditional contexts. Including nuances and differences in formality/certainty."
     },
     additional_notes: "Modal verbs are followed by the base form of the main verb (e.g., 'can go', not 'can goes' or 'can to go'). 'Could' and 'might' often express more politeness or less certainty than 'can' and 'may'.",
@@ -795,7 +742,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Present Perfect Tense in English (have/has + past participle): Usage for actions completed at an unspecified time in the past with relevance to the present, actions that started in the past and continue to the present, life experiences, and recent events. Contrast with Past Simple. Introduction to Present Perfect Continuous."
     },
     additional_notes: "Key signal words for Present Perfect include 'ever', 'never', 'already', 'yet', 'just', 'for', 'since'.",
@@ -825,7 +771,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "First Conditional Sentences in English (If + present simple, ...will/can/may/should + base verb): Structure, usage for expressing real and possible future conditions and their results. Variations with modals other than 'will'."
     },
     additional_notes: "The 'if' clause describes the condition, and the main clause describes the result. The order of clauses can be switched without changing the meaning (e.g., 'We will stay home if it rains tomorrow').",
@@ -849,7 +794,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Past Perfect Tense (had + past participle): form and use for an action completed before another action or specific time in the past. Contrast with Past Simple."
     },
     additional_notes: "Often used with time expressions like 'by the time', 'already', 'before', 'after'.",
@@ -873,7 +817,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Future Continuous Tense (will be + verb-ing): form and use for actions that will be in progress at a specific time in the future, or for planned future events."
     },
     additional_notes: "Emphasizes the duration of an activity in the future.",
@@ -897,7 +840,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Future Perfect Tense (will have + past participle): form and use for actions that will be completed by or before a certain time in the future."
     },
     additional_notes: "Often used with 'by' + future time expression.",
@@ -921,7 +863,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Second Conditional Sentences (If + past simple, ...would/could/might + base verb): structure and use for hypothetical, unlikely, or unreal situations in the present or future."
     },
     additional_notes: "Use 'were' instead of 'was' for 'I/he/she/it' in the 'if' clause (e.g., 'If I were you...').",
@@ -945,7 +886,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Third Conditional Sentences (If + past perfect, ...would/could/might have + past participle): structure and use for hypothetical situations in the past that did not happen, and their unreal past results."
     },
     additional_notes: "Used to talk about regrets or different outcomes in the past.",
@@ -969,7 +909,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Reported Speech (Indirect Speech) for statements: tense backshift rules (e.g., present simple to past simple), changes in pronouns, and changes in time and place expressions when reporting what someone said."
     },
     additional_notes: "Tenses usually shift back one step (e.g., Present Simple -> Past Simple, Past Simple -> Past Perfect).",
@@ -993,7 +932,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Passive Voice: form (to be + past participle) and use in Present Simple (is/are + p.p.) and Past Simple (was/were + p.p.) when the focus is on the action or the receiver of the action, rather than the agent (doer)."
     },
     additional_notes: "The object of the active sentence becomes the subject of the passive sentence.",
@@ -1017,7 +955,6 @@ export const lessons: Lesson[] = [
       }
     ],
     meta: {
-      aiGeneratedContentRequired: true,
       englishGrammarTopic: "Introduction to Gerunds (verb + -ing form used as a noun) and Infinitives (to + base form of the verb): their forms and common uses (e.g., as subjects, objects, after certain verbs, after prepositions for gerunds)."
     },
     additional_notes: "Some verbs are followed by gerunds, others by infinitives, and some by both with different meanings.",
