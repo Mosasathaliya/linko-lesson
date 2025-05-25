@@ -1,0 +1,65 @@
+import type { Metadata } from 'next';
+import { lessons } from '@/data/lessons';
+import LessonDisplay from '@/components/lesson/LessonDisplay';
+import type { Lesson } from '@/types/lesson';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
+
+interface LessonPageProps {
+  params: {
+    lesson_id: string;
+  };
+}
+
+export async function generateStaticParams() {
+  return lessons.map((lesson) => ({
+    lesson_id: lesson.lesson_id,
+  }));
+}
+
+export async function generateMetadata({ params }: LessonPageProps): Promise<Metadata> {
+  const lesson = lessons.find((l) => l.lesson_id === params.lesson_id);
+  if (!lesson) {
+    return {
+      title: 'Lesson Not Found',
+    };
+  }
+  return {
+    title: `${lesson.title} | Lingo Lessons`,
+    description: `Learn about ${lesson.topic}: ${lesson.title}. Level: ${lesson.level}.`,
+  };
+}
+
+export default function LessonPage({ params }: LessonPageProps) {
+  const lesson = lessons.find((l) => l.lesson_id === params.lesson_id);
+
+  if (!lesson) {
+    return (
+      <div className="container mx-auto max-w-3xl py-8 px-4 text-center">
+        <h1 className="text-3xl font-bold mb-4">Lesson Not Found</h1>
+        <p className="text-muted-foreground mb-6">Sorry, we couldn't find the lesson you were looking for.</p>
+        <Button asChild>
+          <Link href="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to All Lessons
+          </Link>
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto max-w-3xl py-8 px-4">
+      <div className="mb-6">
+        <Button asChild variant="outline">
+          <Link href="/">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            All Lessons
+          </Link>
+        </Button>
+      </div>
+      <LessonDisplay lesson={lesson as Lesson} />
+    </div>
+  );
+}
