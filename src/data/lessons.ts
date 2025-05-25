@@ -200,6 +200,212 @@ export const lessons: Lesson[] = [
     common_mistakes: "Placing adjectives after the noun (e.g., 'car red'). Using adverbs instead of adjectives."
   },
   {
+    lesson_id: "possessive-adjectives-beginner",
+    title: "Possessive Adjectives",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Learn about possessive adjectives (my, your, his, her, its, our, their). AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "This is ___ book.",
+        choices: ["I", "my", "me", "mine"],
+        correct_answer: "my"
+      },
+      {
+        type: "multiple_choice",
+        question: "___ car is blue.",
+        choices: ["She", "Her", "Hers", "He"],
+        correct_answer: "Her"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Possessive Adjectives (my, your, his, her, its, our, their) and their use with nouns."
+    },
+    additional_notes: "Possessive adjectives show ownership and come before a noun.",
+    common_mistakes: "Confusing possessive adjectives (e.g., 'your') with contractions (e.g., 'you're')."
+  },
+  {
+    lesson_id: "demonstratives-beginner",
+    title: "Demonstratives (This, That, These, Those)",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Understand how to use this, that, these, and those. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "___ apple is red. (near you)",
+        choices: ["This", "That", "These", "Those"],
+        correct_answer: "This"
+      },
+      {
+        type: "multiple_choice",
+        question: "___ books are on the table. (far from you, plural)",
+        choices: ["This", "That", "These", "Those"],
+        correct_answer: "Those"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Demonstrative pronouns and adjectives (this, that, these, those) to point out specific people or things based on proximity."
+    },
+    additional_notes: "'This' and 'these' are for things near. 'That' and 'those' are for things far.",
+    common_mistakes: "Using singular demonstratives with plural nouns and vice-versa."
+  },
+  {
+    lesson_id: "questions-to-be-beginner",
+    title: "Questions with 'To Be'",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Learn to ask questions using 'am, is, are'. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "___ she a doctor?",
+        choices: ["Am", "Is", "Are", "Do"],
+        correct_answer: "Is"
+      },
+      {
+        type: "multiple_choice",
+        question: "What ___ your name?",
+        choices: ["am", "is", "are", "do"],
+        correct_answer: "is"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Forming yes/no questions and Wh-questions with the verb 'to be' (am, is, are) in the present simple by inverting subject and verb."
+    },
+    additional_notes: "For questions, the verb 'to be' comes before the subject.",
+    common_mistakes: "Forgetting to invert the subject and verb 'to be'."
+  },
+  {
+    lesson_id: "questions-do-does-beginner",
+    title: "Questions with 'Do/Does'",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Learn to ask questions using 'do' and 'does' with action verbs. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "___ you like pizza?",
+        choices: ["Am", "Is", "Do", "Does"],
+        correct_answer: "Do"
+      },
+      {
+        type: "multiple_choice",
+        question: "Where ___ he live?",
+        choices: ["do", "does", "is", "are"],
+        correct_answer: "does"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Forming yes/no questions and Wh-questions with auxiliary verbs 'do' and 'does' for present simple action verbs, using the base form of the main verb."
+    },
+    additional_notes: "Use 'do' with I/you/we/they and 'does' with he/she/it. The main verb stays in its base form.",
+    common_mistakes: "Using 's' on the main verb after 'does' (e.g., 'Does he likes?')."
+  },
+  {
+    lesson_id: "adverbs-frequency-beginner",
+    title: "Adverbs of Frequency",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Explore adverbs like always, sometimes, never. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I ___ drink coffee in the morning.",
+        choices: ["always", "never eat", "sometimes play"],
+        correct_answer: "always"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Common adverbs of frequency (always, usually, often, sometimes, rarely, never) and their typical placement in sentences (before main verbs, after 'to be')."
+    },
+    additional_notes: "Placement: Adverbs of frequency usually go before the main verb, but after the verb 'to be'.",
+    common_mistakes: "Incorrect placement of adverbs of frequency."
+  },
+  {
+    lesson_id: "there-is-there-are-beginner",
+    title: "There is / There are",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Learn to use 'there is' and 'there are' correctly to talk about existence. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "___ a cat on the roof.",
+        choices: ["There is", "There are", "It is", "They are"],
+        correct_answer: "There is"
+      },
+      {
+        type: "multiple_choice",
+        question: "___ many books on the shelf.",
+        choices: ["There is", "There are", "It is", "They are"],
+        correct_answer: "There are"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Using 'there is' (for singular and uncountable nouns) and 'there are' (for plural nouns) to indicate the existence or presence of something, including question and negative forms."
+    },
+    additional_notes: "Use 'there is' for singular nouns and 'there are' for plural nouns.",
+    common_mistakes: "Using 'there is' with plural nouns or 'there are' with singular nouns."
+  },
+  {
+    lesson_id: "countable-uncountable-nouns-beginner",
+    title: "Countable & Uncountable Nouns (Basic)",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Understand the basics of countable (e.g., apple, book) and uncountable nouns (e.g., water, rice). AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "Which is an uncountable noun?",
+        choices: ["chair", "information", "car", "student"],
+        correct_answer: "information"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Introduction to countable nouns (can be counted, have plural forms, use a/an) and uncountable nouns (cannot be counted, no plural form, do not use a/an)."
+    },
+    additional_notes: "Countable nouns can be singular or plural. Uncountable nouns are always singular.",
+    common_mistakes: "Trying to make uncountable nouns plural (e.g., 'waters', 'furnitures')."
+  },
+  {
+    lesson_id: "imperatives-beginner",
+    title: "Imperatives",
+    topic: "Grammar",
+    level: "Beginner",
+    arabic_explanation: "Learn how to give commands, make requests, and provide instructions using imperatives. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "Which is a correct imperative sentence?",
+        choices: ["You open the window.", "Open the window.", "To open the window.", "Opening the window."],
+        correct_answer: "Open the window."
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Forming and using imperative sentences (base form of the verb) for commands, requests (often with 'please'), and instructions. Negative imperatives (Don't + base form)."
+    },
+    additional_notes: "Imperatives use the base form of the verb. The subject 'you' is usually implied.",
+    common_mistakes: "Including the subject 'you' explicitly unless for emphasis."
+  },
+  {
     lesson_id: "articles-a-an-the-intermediate",
     title: "Articles: A/An/The",
     topic: "Grammar",
@@ -284,6 +490,204 @@ export const lessons: Lesson[] = [
     common_mistakes: "Using 'more' with short adjectives that take '-er' (e.g., 'more big'). Incorrectly forming irregular comparatives/superlatives."
   },
   {
+    lesson_id: "present-continuous-intermediate",
+    title: "Present Continuous Tense",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Master the Present Continuous tense for ongoing actions, temporary situations, and future plans. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "She ___ (read) a book right now.",
+        choices: ["read", "reads", "is reading", "was reading"],
+        correct_answer: "is reading"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Present Continuous Tense (am/is/are + verb-ing): form, use for actions happening now, temporary situations, and future plans (arrangements)."
+    },
+    additional_notes: "Used for actions happening at the moment of speaking or around the present time.",
+    common_mistakes: "Using Present Simple instead of Present Continuous for actions happening now. Forgetting the 'be' verb."
+  },
+  {
+    lesson_id: "past-continuous-intermediate",
+    title: "Past Continuous Tense",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Learn the Past Continuous tense for actions in progress in the past, often used with Past Simple. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I ___ (watch) TV when the phone rang.",
+        choices: ["watch", "watched", "am watching", "was watching"],
+        correct_answer: "was watching"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Past Continuous Tense (was/were + verb-ing): form, use for actions in progress at a specific time in the past, or actions interrupted by another past action (Past Simple)."
+    },
+    additional_notes: "Often used to set the scene for another action in the past.",
+    common_mistakes: "Using Past Simple when an action was in progress. Forgetting 'was/were'."
+  },
+  {
+    lesson_id: "future-simple-will-going-to-intermediate",
+    title: "Future Simple: Will vs. Going to",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Understand the difference between 'will' and 'be going to' for future actions, predictions, and plans. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "Look at those clouds! It ___ (rain).",
+        choices: ["will rain", "is going to rain", "rains"],
+        correct_answer: "is going to rain"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Future Simple Tense: 'will' for predictions, spontaneous decisions, promises, offers; 'be going to' for plans, intentions, and predictions based on present evidence."
+    },
+    additional_notes: "'Will' is often used for spontaneous decisions; 'going to' for prior plans.",
+    common_mistakes: "Interchanging 'will' and 'going to' incorrectly, especially for plans vs. spontaneous decisions."
+  },
+  {
+    lesson_id: "possessive-pronouns-intermediate",
+    title: "Possessive Pronouns",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Learn about possessive pronouns like mine, yours, his, hers, its, ours, theirs. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "This book is not your book. It's ___.",
+        choices: ["my", "me", "mine", "I"],
+        correct_answer: "mine"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Possessive Pronouns (mine, yours, his, hers, its, ours, theirs) and their use to replace a possessive adjective + noun, showing ownership without a following noun."
+    },
+    additional_notes: "Possessive pronouns stand alone and do not precede a noun.",
+    common_mistakes: "Confusing possessive pronouns with possessive adjectives (e.g., 'This is mine book')."
+  },
+  {
+    lesson_id: "reflexive-pronouns-intermediate",
+    title: "Reflexive Pronouns",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Understand reflexive pronouns (myself, yourself, etc.) when the subject and object are the same. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "He cut ___ while shaving.",
+        choices: ["he", "him", "himself", "his"],
+        correct_answer: "himself"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Reflexive Pronouns (myself, yourself, himself, herself, itself, ourselves, yourselves, themselves) used when the subject and the object of a verb are the same person or thing, or for emphasis."
+    },
+    additional_notes: "Reflexive pronouns reflect the action back to the subject.",
+    common_mistakes: "Using object pronouns instead of reflexive pronouns (e.g., 'He hurt him' when meaning himself)."
+  },
+  {
+    lesson_id: "adverbs-manner-intermediate",
+    title: "Adverbs of Manner",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Learn how adverbs describe actions (e.g., slowly, happily) and their formation. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "She sings ___.",
+        choices: ["beautiful", "beautifully", "beauty", "beautify"],
+        correct_answer: "beautifully"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Adverbs of Manner (e.g., quickly, carefully, well): how they are formed (often by adding -ly to adjectives), their placement, and how they describe how an action is performed."
+    },
+    additional_notes: "Many adverbs of manner end in '-ly'. They usually go after the main verb or object.",
+    common_mistakes: "Using an adjective instead of an adverb of manner (e.g., 'He drives careful')."
+  },
+  {
+    lesson_id: "zero-conditional-intermediate",
+    title: "Zero Conditional",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Understand Zero Conditional sentences for facts, general truths, and scientific laws. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "If you ___ water to 100°C, it ___.",
+        choices: ["heat / boils", "heats / boil", "will heat / boils", "heat / will boil"],
+        correct_answer: "heat / boils"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Zero Conditional (If/When + present simple, ... present simple): structure and use for expressing general truths, facts, habits, and scientific laws that are always true."
+    },
+    additional_notes: "Used for situations that are always true.",
+    common_mistakes: "Using 'will' in zero conditional sentences."
+  },
+  {
+    lesson_id: "quantifiers-some-any-no-intermediate",
+    title: "Quantifiers: Some, Any, No",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Learn to use 'some' (affirmative), 'any' (negative/questions), and 'no' (affirmative with negative meaning). AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "I don't have ___ money.",
+        choices: ["some", "any", "no", "many"],
+        correct_answer: "any"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Using quantifiers 'some' (typically in affirmative sentences and offers/requests), 'any' (typically in negative sentences and questions), 'no' (in affirmative sentences to mean not any) with countable and uncountable nouns."
+    },
+    additional_notes: "'Some' is also used in questions when offering or requesting something.",
+    common_mistakes: "Using 'some' in general negative sentences or questions. Using 'no' with a negative verb (double negative)."
+  },
+  {
+    lesson_id: "prepositions-time-intermediate",
+    title: "Prepositions of Time (In, On, At - Expanded)",
+    topic: "Grammar",
+    level: "Intermediate",
+    arabic_explanation: "Deepen your understanding of prepositions of time (in, on, at) for months, years, days, dates, specific times. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "My birthday is ___ June.",
+        choices: ["at", "on", "in", "by"],
+        correct_answer: "in"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Detailed use of prepositions of time 'in' (for longer periods: months, years, seasons, parts of the day like 'in the morning'), 'on' (for specific days and dates: 'on Monday', 'on July 4th'), 'at' (for specific times of day, night, weekend: 'at 5 PM', 'at night')."
+    },
+    additional_notes: "Remember 'in the morning/afternoon/evening' but 'at night'.",
+    common_mistakes: "Confusing 'in', 'on', and 'at' for different time expressions."
+  },
+  {
     lesson_id: "modal-verbs-advanced",
     title: "Modal Verbs (Can, Could, May, Might, Must, Should)",
     topic: "Grammar",
@@ -306,7 +710,7 @@ export const lessons: Lesson[] = [
     ],
     meta: {
       aiGeneratedContentRequired: true,
-      englishGrammarTopic: "Modal Verbs in English (can, could, may, might, must, should, will, would): Explaining their functions for ability, permission, possibility, speculation, obligation, advice, and future/conditional contexts. Including nuances and differences in formality/certainty."
+      englishGrammarTopic: "Modal Verbs in English (can, could, may, might, must, should, will, would, shall, ought to): Explaining their functions for ability, permission, possibility, speculation, obligation, advice, necessity, prohibition, and future/conditional contexts. Including nuances and differences in formality/certainty."
     },
     additional_notes: "Modal verbs are followed by the base form of the main verb (e.g., 'can go', not 'can goes' or 'can to go'). 'Could' and 'might' often express more politeness or less certainty than 'can' and 'may'.",
     common_mistakes: "Using 'to' after a modal verb (e.g., 'must to study'). Using past tense forms of main verbs after modals (e.g., 'should went'). Confusing 'must' (strong obligation) with 'should' (advice)."
@@ -334,7 +738,7 @@ export const lessons: Lesson[] = [
     ],
     meta: {
       aiGeneratedContentRequired: true,
-      englishGrammarTopic: "Present Perfect Tense in English (have/has + past participle): Usage for actions completed at an unspecified time in the past with relevance to the present, actions that started in the past and continue to the present, life experiences, and recent events. Contrast with Past Simple."
+      englishGrammarTopic: "Present Perfect Tense in English (have/has + past participle): Usage for actions completed at an unspecified time in the past with relevance to the present, actions that started in the past and continue to the present, life experiences, and recent events. Contrast with Past Simple. Introduction to Present Perfect Continuous."
     },
     additional_notes: "Key signal words for Present Perfect include 'ever', 'never', 'already', 'yet', 'just', 'for', 'since'.",
     common_mistakes: "Confusing Present Perfect with Past Simple (e.g., using Present Perfect for an action with a specific past time: 'I have visited Paris yesterday'). Incorrect past participle forms."
@@ -362,10 +766,186 @@ export const lessons: Lesson[] = [
     ],
     meta: {
       aiGeneratedContentRequired: true,
-      englishGrammarTopic: "First Conditional Sentences in English (If + present simple, ...will + base verb): Structure, usage for expressing real and possible future conditions and their results. Variations with modals other than 'will'."
+      englishGrammarTopic: "First Conditional Sentences in English (If + present simple, ...will/can/may/should + base verb): Structure, usage for expressing real and possible future conditions and their results. Variations with modals other than 'will'."
     },
     additional_notes: "The 'if' clause describes the condition, and the main clause describes the result. The order of clauses can be switched without changing the meaning (e.g., 'We will stay home if it rains tomorrow').",
     common_mistakes: "Using 'will' in the 'if' clause (e.g., 'If it will rain...'). Using incorrect tense combinations."
+  },
+  {
+    lesson_id: "past-perfect-tense-advanced",
+    title: "Past Perfect Tense",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Master the Past Perfect tense (had + past participle) for actions completed before another past action. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "By the time I arrived, she ___ (leave).",
+        choices: ["leave", "left", "has left", "had left"],
+        correct_answer: "had left"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Past Perfect Tense (had + past participle): form and use for an action completed before another action or specific time in the past. Contrast with Past Simple."
+    },
+    additional_notes: "Often used with time expressions like 'by the time', 'already', 'before', 'after'.",
+    common_mistakes: "Using Past Simple when Past Perfect is needed to clarify the sequence of past events."
+  },
+  {
+    lesson_id: "future-continuous-tense-advanced",
+    title: "Future Continuous Tense",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Learn the Future Continuous tense (will be + -ing) for ongoing actions in the future. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "This time tomorrow, I ___ (fly) to Paris.",
+        choices: ["fly", "will fly", "will be flying", "am flying"],
+        correct_answer: "will be flying"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Future Continuous Tense (will be + verb-ing): form and use for actions that will be in progress at a specific time in the future, or for planned future events."
+    },
+    additional_notes: "Emphasizes the duration of an activity in the future.",
+    common_mistakes: "Using Future Simple when Future Continuous is more appropriate for ongoing future actions."
+  },
+  {
+    lesson_id: "future-perfect-tense-advanced",
+    title: "Future Perfect Tense",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Explore the Future Perfect tense (will have + past participle) for actions completed by a future time. AI will provide an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "By next year, I ___ (finish) my studies.",
+        choices: ["finish", "will finish", "will be finishing", "will have finished"],
+        correct_answer: "will have finished"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Future Perfect Tense (will have + past participle): form and use for actions that will be completed by or before a certain time in the future."
+    },
+    additional_notes: "Often used with 'by' + future time expression.",
+    common_mistakes: "Using Future Simple instead of Future Perfect for actions completed by a future point."
+  },
+  {
+    lesson_id: "conditional-sentences-type-2-advanced",
+    title: "Conditional Sentences - Type 2",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Understand Type 2 conditional sentences (If + past simple, ...would + base verb) for hypothetical situations. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "If I ___ (win) the lottery, I ___ (buy) a house.",
+        choices: ["win / will buy", "won / would buy", "win / would buy", "won / will buy"],
+        correct_answer: "won / would buy"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Second Conditional Sentences (If + past simple, ...would/could/might + base verb): structure and use for hypothetical, unlikely, or unreal situations in the present or future."
+    },
+    additional_notes: "Use 'were' instead of 'was' for 'I/he/she/it' in the 'if' clause (e.g., 'If I were you...').",
+    common_mistakes: "Using 'would' in the 'if' clause. Using Present Simple instead of Past Simple in the 'if' clause."
+  },
+  {
+    lesson_id: "conditional-sentences-type-3-advanced",
+    title: "Conditional Sentences - Type 3",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Learn Type 3 conditional sentences (If + past perfect, ...would have + past participle) for past unreal situations. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "If I ___ (study) harder, I ___ (pass) the exam.",
+        choices: ["had studied / would pass", "studied / would have passed", "had studied / would have passed", "studied / would pass"],
+        correct_answer: "had studied / would have passed"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Third Conditional Sentences (If + past perfect, ...would/could/might have + past participle): structure and use for hypothetical situations in the past that did not happen, and their unreal past results."
+    },
+    additional_notes: "Used to talk about regrets or different outcomes in the past.",
+    common_mistakes: "Incorrect tense combinations, e.g., using 'would' instead of 'would have'."
+  },
+  {
+    lesson_id: "reported-speech-advanced",
+    title: "Reported Speech (Statements)",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Master reported speech (indirect speech) for statements, including tense backshift and changes in pronouns/time. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "Direct: 'I am tired.' Reported: She said that she ___ tired.",
+        choices: ["is", "am", "was", "were"],
+        correct_answer: "was"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Reported Speech (Indirect Speech) for statements: tense backshift rules (e.g., present simple to past simple), changes in pronouns, and changes in time and place expressions when reporting what someone said."
+    },
+    additional_notes: "Tenses usually shift back one step (e.g., Present Simple -> Past Simple, Past Simple -> Past Perfect).",
+    common_mistakes: "Forgetting to backshift tenses or change pronouns/time expressions correctly."
+  },
+  {
+    lesson_id: "passive-voice-present-past-simple-advanced",
+    title: "Passive Voice (Present & Past Simple)",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Understand and use the Passive Voice in Present Simple and Past Simple. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "Active: 'Someone built this house.' Passive: 'This house ___ by someone.'",
+        choices: ["is built", "was built", "builds", "has built"],
+        correct_answer: "was built"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Passive Voice: form (to be + past participle) and use in Present Simple (is/are + p.p.) and Past Simple (was/were + p.p.) when the focus is on the action or the receiver of the action, rather than the agent (doer)."
+    },
+    additional_notes: "The object of the active sentence becomes the subject of the passive sentence.",
+    common_mistakes: "Incorrect form of 'to be' or past participle. Forgetting 'by' when mentioning the agent."
+  },
+  {
+    lesson_id: "gerunds-infinitives-intro-advanced",
+    title: "Gerunds and Infinitives (Introduction)",
+    topic: "Grammar",
+    level: "Advanced",
+    arabic_explanation: "Learn the basics of Gerunds (verb-ing as noun) and Infinitives (to + verb) and their common uses. AI will generate an Arabic explanation and examples.",
+    examples: [],
+    interactive_exercises: [
+      {
+        type: "multiple_choice",
+        question: "___ (swim) is my favorite hobby.",
+        choices: ["Swim", "To swim", "Swimming", "Swam"],
+        correct_answer: "Swimming"
+      }
+    ],
+    meta: {
+      aiGeneratedContentRequired: true,
+      englishGrammarTopic: "Introduction to Gerunds (verb + -ing form used as a noun) and Infinitives (to + base form of the verb): their forms and common uses (e.g., as subjects, objects, after certain verbs, after prepositions for gerunds)."
+    },
+    additional_notes: "Some verbs are followed by gerunds, others by infinitives, and some by both with different meanings.",
+    common_mistakes: "Using an infinitive where a gerund is required (e.g., after prepositions) and vice-versa."
   }
 ];
 
