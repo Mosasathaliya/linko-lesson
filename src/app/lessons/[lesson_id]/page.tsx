@@ -49,6 +49,8 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
         lessonTitle: lesson.title,
         englishGrammarTopic: lesson.meta.englishGrammarTopic,
         lessonLevel: lesson.level,
+        englishAdditionalNotes: lesson.additional_notes, // Pass existing English notes
+        englishCommonMistakes: lesson.common_mistakes, // Pass existing English mistakes
       });
       
       lesson.arabic_explanation = aiContent.arabicExplanation;

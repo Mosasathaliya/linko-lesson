@@ -16,6 +16,8 @@ const GenerateLessonContentInputSchema = z.object({
   lessonTitle: z.string().describe('The title of the lesson (e.g., "Present Simple Tense").'),
   englishGrammarTopic: z.string().describe('The specific English grammar topic to be explained (e.g., "Forming questions with Present Simple").'),
   lessonLevel: z.enum(["Beginner", "Intermediate", "Advanced"]).describe('The proficiency level of the target student (Beginner, Intermediate, or Advanced).'),
+  englishAdditionalNotes: z.string().optional().describe('Optional existing English additional notes to provide context to the AI for generating Arabic notes.'),
+  englishCommonMistakes: z.string().optional().describe('Optional existing English common mistakes to provide context to the AI for generating Arabic common mistakes.'),
 });
 export type GenerateLessonContentInput = z.infer<typeof GenerateLessonContentInputSchema>;
 
@@ -43,7 +45,13 @@ Please provide the following:
 1.  **Arabic Explanation (arabicExplanation)**: A clear, detailed, and comprehensive explanation of "{{englishGrammarTopic}}". This explanation MUST be entirely in Arabic. It should be easy for a {{lessonLevel}} Arabic-speaking student to understand. Cover the main rules, usage contexts, and any important nuances.
 2.  **Examples (examples)**: Provide 3 to 5 distinct English example sentences that clearly illustrate the "{{englishGrammarTopic}}". For each English example, also provide its accurate Arabic translation. Ensure each object in the array has 'english' and 'arabic' fields.
 3.  **Additional Notes in Arabic (additionalNotesInArabic)**: Provide helpful additional notes or tips related to the "{{englishGrammarTopic}}". These notes MUST be entirely in Arabic and should be concise and easy for a {{lessonLevel}} student to understand.
+{{#if englishAdditionalNotes}}
+    When generating these Arabic additional notes, please also consider these points which were noted in English: "{{englishAdditionalNotes}}". Ensure your Arabic notes are comprehensive and cover these aspects if relevant, in addition to other important tips.
+{{/if}}
 4.  **Common Mistakes in Arabic (commonMistakesInArabic)**: Describe common mistakes that Arabic-speaking students often make when learning or using "{{englishGrammarTopic}}". This explanation MUST be entirely in Arabic. Include examples of mistakes and their corrections if possible.
+{{#if englishCommonMistakes}}
+    When generating these Arabic common mistakes, please also consider these points which were noted in English: "{{englishCommonMistakes}}". Ensure your Arabic explanation of common mistakes covers these aspects if relevant, in addition to other common errors.
+{{/if}}
 
 Structure your entire response according to the output schema.
 Focus on accuracy and pedagogical effectiveness for an Arabic-speaking audience learning English.
