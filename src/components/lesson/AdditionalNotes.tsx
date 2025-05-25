@@ -57,4 +57,3 @@ const AdditionalNotes: FC<AdditionalNotesProps> = ({ notes, notesArabic }) => {
 };
 
 export default AdditionalNotes;
-

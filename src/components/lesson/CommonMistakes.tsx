@@ -56,4 +56,3 @@ const CommonMistakes: FC<CommonMistakesProps> = ({ mistakes, mistakesArabic }) =
 };
 
 export default CommonMistakes;
-

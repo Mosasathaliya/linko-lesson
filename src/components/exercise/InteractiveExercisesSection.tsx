@@ -1,3 +1,4 @@
+
 import type { FC } from 'react';
 import type { InteractiveExercise, Lesson } from '@/types/lesson';
 import MultipleChoiceExercise from './MultipleChoiceExercise';
