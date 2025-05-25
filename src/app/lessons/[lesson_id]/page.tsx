@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import { generateLessonContent } from '@/ai/flows/generate-lesson-content';
-import { generateExampleImage } from '@/ai/flows/generate-example-image-flow';
+// Removed: import { generateExampleImage } from '@/ai/flows/generate-example-image-flow';
 
 interface LessonPageProps {
   params: {
@@ -55,11 +55,21 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
       });
       
       lesson.arabic_explanation = aiContent.arabicExplanation;
-      lesson.examples = aiContent.examples.map(ex => ({...ex, imageUrl: undefined })); // Initialize imageUrl
+      // Examples from aiContent already include imagePrompt. Initialize imageUrl as undefined.
+      // The LessonExamples component will show placeholders based on imagePrompt.
+      lesson.examples = aiContent.examples.map(ex => ({
+        english: ex.english,
+        arabic: ex.arabic,
+        imagePrompt: ex.imagePrompt,
+        imageUrl: undefined // Explicitly set to undefined; server won't generate images for initial load.
+      }));
       lesson.additional_notes_arabic = aiContent.additionalNotesInArabic;
       lesson.common_mistakes_arabic = aiContent.commonMistakesInArabic;
 
-      // Generate images for examples
+      // REMOVED image generation block:
+      // The following code block that generated images on the server has been removed
+      // to speed up initial page load. LessonExamples.tsx will handle placeholders.
+      /*
       const imageGenerationPromises = lesson.examples.map(async (example) => {
         if (example.imagePrompt) {
           try {
@@ -67,19 +77,19 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
             return { ...example, imageUrl: imageOutput.imageDataUri };
           } catch (imgError) {
             console.error(`Failed to generate image for prompt "${example.imagePrompt}":`, imgError);
-            return { ...example, imageUrl: undefined }; // Keep imageUrl undefined on error
+            return { ...example, imageUrl: undefined };
           }
         }
         return example;
       });
       lesson.examples = await Promise.all(imageGenerationPromises);
+      */
 
     } catch (error) {
       console.error("Failed to generate AI content for lesson:", lesson.lesson_id, error);
-      // Provide user-friendly error messages in Arabic within the lesson content itself
       const topic = lesson.meta.englishGrammarTopic || "this topic";
       lesson.arabic_explanation = `عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس (${topic}) في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.`;
-      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة.", imagePrompt: "error loading" }];
+      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة.", imagePrompt: "error loading", imageUrl: undefined }];
       lesson.additional_notes_arabic = "عذرا، لم نتمكن من تحميل الملاحظات الإضافية باللغة العربية حاليا.";
       lesson.common_mistakes_arabic = "عذرا، لم نتمكن من تحميل الأخطاء الشائعة باللغة العربية حاليا.";
     }
