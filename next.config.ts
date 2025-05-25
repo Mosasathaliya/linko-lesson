@@ -1,3 +1,4 @@
+
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -16,18 +17,19 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
-      {
-        protocol: 'https',
-        hostname: 'placehold.co',
-        port: '',
-        pathname: '/**',
-      },
-      { // For data URIs from AI image generation
-        protocol: 'data', 
-        hostname: '', // Hostname is not applicable for data URIs
-        port: '',
-        pathname: '/**' 
-      }
+      // Removed placehold.co and data: URI patterns
+      // {
+      //   protocol: 'https',
+      //   hostname: 'placehold.co',
+      //   port: '',
+      //   pathname: '/**',
+      // },
+      // { 
+      //   protocol: 'data', 
+      //   hostname: '',
+      //   port: '',
+      //   pathname: '/**' 
+      // }
     ],
   },
 };

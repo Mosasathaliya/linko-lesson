@@ -1,37 +1,37 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    /* Dark Blue Theme */
-    --background: 220 40% 12%; /* Dark Blue */
-    --foreground: 210 20% 90%; /* Light Gray/Blueish White text */
+    --background: 0 0% 100%;
+    --foreground: 224 71.4% 4.1%; /* Adjusted for better contrast on white */
 
-    --card: 220 40% 18%; /* Slightly lighter dark blue for cards */
-    --card-foreground: 210 20% 90%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
 
-    --popover: 220 40% 15%;
-    --popover-foreground: 210 20% 90%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
 
-    --primary: 39 100% 50%;   /* Orange FFA500 - kept for primary actions */
-    --primary-foreground: 210 100% 15%; /* Dark text on orange for contrast */
+    --primary: 220.9 39.3% 11%; /* Dark Blue - for primary actions */
+    --primary-foreground: 210 20% 98%; /* White text on dark blue */
 
-    --secondary: 220 30% 25%; /* Darker secondary elements */
-    --secondary-foreground: 210 15% 80%;
+    --secondary: 220 14.3% 95.9%; /* Light Gray */
+    --secondary-foreground: 220.9 39.3% 11%; /* Dark Blue text on light gray */
 
-    --muted: 220 25% 30%; 
-    --muted-foreground: 210 15% 65%;
+    --muted: 220 14.3% 95.9%; 
+    --muted-foreground: 220 8.9% 46.1%; /* Darker Gray for muted text */
 
-    --accent: 200 70% 65%;    /* Brighter Blue for accents on dark background */
-    --accent-foreground: 220 100% 95%; /* Very light text on accent */
+    --accent: 210 40% 96.1%; /* Very Light Blue for accents */
+    --accent-foreground: 220.9 39.3% 11%; /* Dark Blue text on accent */
 
-    --destructive: 0 70% 60%; /* Red F08080 - kept for destructive actions */
-    --destructive-foreground: 0 0% 100%; /* White text on red */
+    --destructive: 0 84.2% 60.2%; /* Red for destructive actions */
+    --destructive-foreground: 210 20% 98%; /* White text on red */
 
-    --border: 220 30% 35%;
-    --input: 220 30% 22%;
-    --ring: 39 100% 50%;      /* Orange for focus rings */
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 224 71.4% 4.1%;
 
     --radius: 0.5rem;
 
@@ -41,47 +41,47 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
-
+    
     /* Sidebar specific colors (can be adjusted if a sidebar is added later) */
-    --sidebar-background: 220 40% 10%;
-    --sidebar-foreground: 210 20% 85%;
-    --sidebar-primary: 200 70% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 220 30% 20%;
-    --sidebar-accent-foreground: 210 15% 88%;
-    --sidebar-border: 220 30% 30%;
-    --sidebar-ring: 200 70% 55%;
+    /* Using default theme colors for sidebar for now or make them distinct */
+    --sidebar-background: 224 71.4% 4.1%; /* Dark background for sidebar */
+    --sidebar-foreground: 210 20% 98%;    /* Light foreground for sidebar */
+    --sidebar-primary: 210 20% 98%;
+    --sidebar-primary-foreground: 220.9 39.3% 11%;
+    --sidebar-accent: 215 27.9% 16.9%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 215 27.9% 16.9%;
+    --sidebar-ring: 216 12.2% 83.9%;
   }
 
-  /* Light theme override (if needed later, for now, we are dark by default) */
-  .light {
-    --background: 0 0% 95%; /* Lighter gray */
-    --foreground: 220 10% 15%; /* Dark blue-gray text */
+  .dark {
+    --background: 224 71.4% 4.1%;
+    --foreground: 210 20% 98%;
 
-    --card: 0 0% 100%; /* White cards */
-    --card-foreground: 220 10% 15%;
+    --card: 224 71.4% 4.1%;
+    --card-foreground: 210 20% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 220 10% 15%;
+    --popover: 224 71.4% 4.1%;
+    --popover-foreground: 210 20% 98%;
 
-    --primary: 39 100% 50%;   /* Orange FFA500 */
-    --primary-foreground: 0 0% 100%; /* White text on orange */
+    --primary: 210 20% 98%;
+    --primary-foreground: 220.9 39.3% 11%;
 
-    --secondary: 0 0% 90%; /* Light gray for secondary elements */
-    --secondary-foreground: 220 10% 25%;
+    --secondary: 215 27.9% 16.9%;
+    --secondary-foreground: 210 20% 98%;
 
-    --muted: 0 0% 85%; /* Muted gray, similar to D3D3D3 */
-    --muted-foreground: 0 0% 45%;
+    --muted: 215 27.9% 16.9%;
+    --muted-foreground: 217.9 10.6% 64.9%;
 
-    --accent: 200 53% 77%;    /* Blue ADD8E6 */
-    --accent-foreground: 200 50% 20%; /* Darker blue text on light blue */
+    --accent: 215 27.9% 16.9%;
+    --accent-foreground: 210 20% 98%;
 
-    --destructive: 0 79% 75%; /* Red F08080 */
-    --destructive-foreground: 0 0% 100%; /* White text on red */
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 0 0% 88%;
-    --input: 0 0% 92%;
-    --ring: 39 100% 50%;      /* Orange for focus rings */
+    --border: 215 27.9% 16.9%;
+    --input: 215 27.9% 16.9%;
+    --ring: 216 12.2% 83.9%;
   }
 }
 

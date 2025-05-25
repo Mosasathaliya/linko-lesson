@@ -7,7 +7,6 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 import { generateLessonContent } from '@/ai/flows/generate-lesson-content';
-import { generateExampleImage } from '@/ai/flows/generate-example-image-flow';
 
 interface LessonPageProps {
   params: {
@@ -56,32 +55,17 @@ async function getLessonData(lessonId: string): Promise<Lesson | null> {
       lesson.examples = aiContent.examples.map(ex => ({
         english: ex.english,
         arabic: ex.arabic,
-        imagePrompt: ex.imagePrompt,
-        imageUrl: undefined 
       }));
       lesson.additional_notes_arabic = aiContent.additionalNotesInArabic;
       lesson.common_mistakes_arabic = aiContent.commonMistakesInArabic;
-      lesson.main_image_prompt_for_ai = aiContent.mainImagePrompt;
-
-      if (lesson.main_image_prompt_for_ai) {
-        try {
-          const imageOutput = await generateExampleImage({ imagePrompt: lesson.main_image_prompt_for_ai });
-          lesson.main_image_url = imageOutput.imageDataUri;
-        } catch (imgError) {
-          console.error(`Failed to generate main image for lesson "${lesson.title}" (prompt: "${lesson.main_image_prompt_for_ai}"):`, imgError);
-          lesson.main_image_url = undefined; 
-        }
-      }
 
     } catch (error) {
       console.error("Failed to generate AI content for lesson:", lesson.lesson_id, error);
       const topic = lesson.meta.englishGrammarTopic || "this topic";
       lesson.arabic_explanation = `عذرًا، لم نتمكن من تحميل الشرح التفصيلي لهذا الدرس (${topic}) في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.`;
-      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة.", imagePrompt: "error loading", imageUrl: undefined }];
+      lesson.examples = [{ english: "Error loading examples.", arabic: "خطأ في تحميل الأمثلة." }];
       lesson.additional_notes_arabic = "عذرا، لم نتمكن من تحميل الملاحظات الإضافية باللغة العربية حاليا.";
       lesson.common_mistakes_arabic = "عذرا، لم نتمكن من تحميل الأخطاء الشائعة باللغة العربية حاليا.";
-      lesson.main_image_prompt_for_ai = `Error loading image prompt for ${topic}`;
-      lesson.main_image_url = undefined;
     }
   }
   return lesson;
