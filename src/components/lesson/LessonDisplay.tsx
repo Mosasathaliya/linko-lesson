@@ -1,7 +1,6 @@
 
 "use client";
 
-import type { FC } from 'react';
 import { useState } from 'react';
 import type { Lesson } from '@/types/lesson';
 import LessonHeader from './LessonHeader';
@@ -19,7 +18,7 @@ interface LessonDisplayProps {
   lesson: Lesson;
 }
 
-const LessonDisplay: FC<LessonDisplayProps> = ({ lesson }) => {
+const LessonDisplay = ({ lesson }: LessonDisplayProps) => {
   const [isTutorModalOpen, setIsTutorModalOpen] = useState(false);
 
   return (
