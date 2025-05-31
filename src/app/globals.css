@@ -5,33 +5,33 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%; /* Adjusted for better contrast on white */
+    --background: 0 0% 100%; /* White */
+    --foreground: 279 70% 15%; /* Dark Purple (for text on white) */
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%; /* White */
+    --card-foreground: 279 70% 15%; /* Dark Purple */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%; /* White */
+    --popover-foreground: 279 70% 15%; /* Dark Purple */
 
-    --primary: 220.9 39.3% 11%; /* Dark Blue - for primary actions */
-    --primary-foreground: 210 20% 98%; /* White text on dark blue */
+    --primary: 279 100% 22%; /* Deep Purple (from logo circle) */
+    --primary-foreground: 0 0% 100%; /* White (text on primary) */
 
-    --secondary: 220 14.3% 95.9%; /* Light Gray */
-    --secondary-foreground: 220.9 39.3% 11%; /* Dark Blue text on light gray */
+    --secondary: 345 85% 80%; /* Pink (from logo background waves) */
+    --secondary-foreground: 279 70% 15%; /* Dark Purple (text on secondary pink) */
 
-    --muted: 220 14.3% 95.9%; 
-    --muted-foreground: 220 8.9% 46.1%; /* Darker Gray for muted text */
+    --muted: 40 95% 90%; /* Very Light Yellow/Cream (from logo background waves) */
+    --muted-foreground: 279 25% 40%; /* Muted Purple-Gray (text on muted) */
 
-    --accent: 210 40% 96.1%; /* Very Light Blue for accents */
-    --accent-foreground: 220.9 39.3% 11%; /* Dark Blue text on accent */
+    --accent: 279 40% 70%; /* Lighter Purple (from logo background waves) */
+    --accent-foreground: 279 100% 18%; /* Darker Purple (text on accent) */
 
     --destructive: 0 84.2% 60.2%; /* Red for destructive actions */
     --destructive-foreground: 210 20% 98%; /* White text on red */
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 224 71.4% 4.1%;
+    --border: 279 40% 85%; /* Very Light Purple (almost grayish border) */
+    --input: 279 40% 85%; /* Same as border */
+    --ring: 279 100% 35%; /* Vibrant Purple (for focus rings) */
 
     --radius: 0.5rem;
 
@@ -42,46 +42,45 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     
-    /* Sidebar specific colors (can be adjusted if a sidebar is added later) */
-    /* Using default theme colors for sidebar for now or make them distinct */
-    --sidebar-background: 224 71.4% 4.1%; /* Dark background for sidebar */
-    --sidebar-foreground: 210 20% 98%;    /* Light foreground for sidebar */
-    --sidebar-primary: 210 20% 98%;
-    --sidebar-primary-foreground: 220.9 39.3% 11%;
-    --sidebar-accent: 215 27.9% 16.9%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 215 27.9% 16.9%;
-    --sidebar-ring: 216 12.2% 83.9%;
+    /* Sidebar specific colors */
+    --sidebar-background: 279 100% 22%; /* Deep Purple (matching primary) */
+    --sidebar-foreground: 0 0% 100%;    /* White (matching primary-foreground) */
+    --sidebar-primary: 0 0% 100%; /* White (primary actions within sidebar) */
+    --sidebar-primary-foreground: 279 100% 22%; /* Deep Purple (text on sidebar primary) */
+    --sidebar-accent: 279 40% 70%; /* Lighter Purple (accent within sidebar) */
+    --sidebar-accent-foreground: 279 100% 18%; /* Darker Purple (text on sidebar accent) */
+    --sidebar-border: 279 100% 30%; /* Slightly lighter primary purple for border */
+    --sidebar-ring: 279 40% 70%; /* Lighter Purple ring */
   }
 
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
+    --background: 279 30% 10%; /* Very Dark Purple (almost black) */
+    --foreground: 279 25% 85%; /* Light Lavender */
 
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
+    --card: 279 30% 12%; /* Dark Purple for cards, slightly off from bg */
+    --card-foreground: 279 25% 85%; /* Light Lavender */
 
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
+    --popover: 279 30% 10%; /* Very Dark Purple */
+    --popover-foreground: 279 25% 85%; /* Light Lavender */
 
-    --primary: 210 20% 98%;
-    --primary-foreground: 220.9 39.3% 11%;
+    --primary: 279 50% 75%; /* Medium Lavender (becomes primary for dark mode) */
+    --primary-foreground: 279 100% 15%; /* Very Dark Purple (text on dark primary) */
 
-    --secondary: 215 27.9% 16.9%;
-    --secondary-foreground: 210 20% 98%;
+    --secondary: 345 60% 40%; /* Muted Dark Pink */
+    --secondary-foreground: 345 80% 90%; /* Light Pink/Off-white */
 
-    --muted: 215 27.9% 16.9%;
-    --muted-foreground: 217.9 10.6% 64.9%;
+    --muted: 279 25% 18%; /* Dark Purple, slightly lighter than bg */
+    --muted-foreground: 279 25% 65%; /* Grayish Lavender */
 
-    --accent: 215 27.9% 16.9%;
-    --accent-foreground: 210 20% 98%;
+    --accent: 279 80% 60%; /* Brighter Purple (distinct accent for dark mode) */
+    --accent-foreground: 0 0% 100%; /* White */
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 20% 98%;
 
-    --border: 215 27.9% 16.9%;
-    --input: 215 27.9% 16.9%;
-    --ring: 216 12.2% 83.9%;
+    --border: 279 30% 25%; /* Dark Purple Border */
+    --input: 279 30% 25%; /* Same as border */
+    --ring: 279 50% 75%; /* Medium Lavender for rings */
   }
 }
 
